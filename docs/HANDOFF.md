@@ -30,6 +30,7 @@ Tried in the built app with a made-up 1.47.0 folder that had an outdated backup:
 |---|---|
 | `main-own` | Our main branch |
 | `master` | Untouched copy of upstream |
+| `origin` | Remote, our public fork, github.com/demon12-eng/bs-manager. Its default branch is `main-own` |
 | `upstream` | Remote, github.com/Zagrios/bs-manager |
 
 ## The catalogue of our own mods
@@ -98,6 +99,7 @@ Read before running, nothing suspicious found. `preinstall` checks for pnpm. `po
 
 ## Pitfalls
 
+- **Commit only with the no-reply address** set in this clone (`git config user.email`). The repository is public.
 - **Try it on a copy of a game folder first.** It has not been used on a real one.
 - Our SabersCore needs shader bundles in `UserData/AssetBundleLoadingTools`, which are not in its zip. The owner's 1.47.0 folder has them.
 - The translations still say "BSManager". `i18n.service.ts` replaces the name when the text is shown, so upstream changes merge without conflicts.
