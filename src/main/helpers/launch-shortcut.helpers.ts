@@ -1,5 +1,6 @@
 import { app } from "electron";
 import path from "node:path";
+import identity from "shared/app-identity.json";
 import { IS_FLATPAK } from "main/constants";
 import { SteamShortcutData } from "shared/models/steam/shortcut.model";
 
@@ -7,7 +8,7 @@ function getBSManagerCommand(launchLink: string) {
     if (process.platform === "linux" && IS_FLATPAK) {
         return {
             executable: process.env.FLATPAK_BINARY || "/usr/bin/flatpak",
-            args: ["run", process.env.FLATPAK_ID || "io.bsmanager.bsmanager", launchLink],
+            args: ["run", process.env.FLATPAK_ID || identity.appId, launchLink],
             workingDirectory: "/",
         };
     }

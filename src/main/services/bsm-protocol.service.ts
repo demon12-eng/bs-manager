@@ -1,4 +1,5 @@
 import { Subject, Subscription, filter } from "rxjs";
+import identity from "shared/app-identity.json";
 import { DeepLinkService } from "./deep-link.service";
 import { buildUrl, isValidUrl } from "../../shared/helpers/url.helpers";
 
@@ -11,7 +12,7 @@ export class BsmProtocolService {
         return BsmProtocolService.instance;
     }
 
-    private readonly BSM_PROTOCOL = "bsmanager";
+    private readonly BSM_PROTOCOL = identity.protocol;
 
     private readonly deepLink: DeepLinkService;
 

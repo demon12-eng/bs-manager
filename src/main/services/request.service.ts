@@ -1,3 +1,4 @@
+import identity from "shared/app-identity.json";
 import { createWriteStream, WriteStream } from 'fs';
 import { deleteFileSync, Progression } from 'main/helpers/fs.helpers';
 import { Observable } from 'rxjs';
@@ -52,7 +53,7 @@ class BufferAccumulator {
 export class RequestService {
     private static instance: RequestService;
     private readonly baseHeaders = {
-        'User-Agent': `BSManager/${app.getVersion()} (Electron/${process.versions.electron} Chrome/${process.versions.chrome} Node/${process.versions.node})`,
+        'User-Agent': `${identity.name}/${app.getVersion()} (Electron/${process.versions.electron} Chrome/${process.versions.chrome} Node/${process.versions.node})`,
     }
 
     private readonly PREFERRED_FAMILY_TESTS: readonly IpFamily[] = [4, 6];

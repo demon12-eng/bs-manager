@@ -8,13 +8,13 @@ const mockDocumentsPath = path.join(mockRootPath, "Users", "Test");
 const mockDefaultInstallationParentPath = process.platform === "linux"
     ? process.env.XDG_DATA_HOME || path.join(process.env.HOME ?? mockDocumentsPath, ".local", "share")
     : mockDocumentsPath;
-const mockCurrentInstallationPath = path.join(mockDefaultInstallationParentPath, "BSManager");
+const mockCurrentInstallationPath = path.join(mockDefaultInstallationParentPath, "SaberDock");
 const mockSetupParentPath = path.join(mockRootPath, "New");
-const mockSetupInstallationPath = path.join(mockSetupParentPath, "BSManager");
+const mockSetupInstallationPath = path.join(mockSetupParentPath, "SaberDock");
 const mockGamesParentPath = path.join(mockRootPath, "Games");
-const mockGamesInstallationPath = path.join(mockGamesParentPath, "BSManager");
+const mockGamesInstallationPath = path.join(mockGamesParentPath, "SaberDock");
 const mockAliasParentPath = path.join(mockRootPath, "Alias");
-const mockAliasInstallationPath = path.join(mockAliasParentPath, "BSManager");
+const mockAliasInstallationPath = path.join(mockAliasParentPath, "SaberDock");
 
 const mockStaticConfig = {
     $watch: jest.fn(() => ({ subscribe: jest.fn() })),

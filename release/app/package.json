@@ -1,8 +1,8 @@
 {
-  "name": "bs-manager",
-  "desktopName": "bs-manager",
+  "name": "saberdock",
+  "desktopName": "saberdock",
   "version": "1.6.0",
-  "description": "BSManager",
+  "description": "SaberDock, a Beat Saber mod manager based on BS Manager",
   "main": "./dist/main/main.js",
   "packageManager": "pnpm@10.34.4",
   "devEngines": {
@@ -38,7 +38,7 @@
     "query-process-win32-x64-msvc": "0.0.3",
     "regedit-rs-win32-x64-msvc": "1.0.4"
   },
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "volta": {
     "node": "24.11.1"
   }

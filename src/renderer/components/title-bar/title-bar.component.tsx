@@ -16,6 +16,7 @@ import Tippy from "@tippyjs/react";
 import { StaticConfigurationService } from "renderer/services/static-configuration.service";
 import { AutoUpdate } from "shared/models/config";
 import { UpdateInfo } from "electron-updater";
+import { APP_NAME, GITHUB_URL } from "shared/constants";
 
 function useVersion() {
     const ipcService = useService(IpcService);
@@ -88,7 +89,7 @@ function AutoUpdateButton({ latestVersion }: Readonly<{
             <div className="p-2">
                 <div>{t("title-bar.update-text", { version: latestVersion.version })}</div>
                 {latestVersion?.version ? (
-                    <a href={`https://github.com/Zagrios/bs-manager/releases/tag/v${latestVersion.version}`} target="_blank" className="cursor-pointer underline text-sm hover:text-gray-300">{t("title-bar.see-changelog")}</a>
+                    <a href={`${GITHUB_URL}/releases/tag/v${latestVersion.version}`} target="_blank" className="cursor-pointer underline text-sm hover:text-gray-300">{t("title-bar.see-changelog")}</a>
                 ) : null}
                 {!isLinux &&
                     <BsmButton typeColor="primary"
@@ -170,7 +171,7 @@ export default function TitleBar({ template = "index.html" }: { template: AppWin
             <header id="titlebar" className="min-h-[22px] w-screen h-[22px] flex content-center items-center justify-start z-10 shrink-0">
                 <div id="drag-region" className="grow basis-0 h-full">
                     <div id="window-title" className="pl-1">
-                        <span className="text-gray-800 dark:text-gray-100 font-bold text-xs italic">BSManager</span>
+                        <span className="text-gray-800 dark:text-gray-100 font-bold text-xs italic">{APP_NAME}</span>
                         <TitleBarTags version={currentVersion} latestVersion={latestVersion} />
                     </div>
                 </div>
@@ -220,7 +221,7 @@ export default function TitleBar({ template = "index.html" }: { template: AppWin
         <header id="titlebar" className="min-h-[22px] bg-transparent w-screen h-[22px] flex content-center items-center justify-start z-10">
             <div id="drag-region" className="grow h-full">
                 <div id="window-title" className="pl-1">
-                    <span className="text-gray-100 font-bold text-xs italic">BSManager</span>
+                    <span className="text-gray-100 font-bold text-xs italic">{APP_NAME}</span>
                 </div>
             </div>
             <div id="window-controls" className="h-full flex shrink-0">

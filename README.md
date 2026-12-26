@@ -1,3 +1,16 @@
+# SaberDock
+
+An **unofficial fork of [BS Manager](https://github.com/Zagrios/bs-manager)** for Beat Saber that can install its own checked builds of mods, next to those from BeatMods. It is made so that a game update does not leave you waiting for every single mod.
+
+- Not made, supported or endorsed by the BS Manager team. Please do not report problems with this fork to them.
+- Early version: there is no download yet, and it has not been tested on a real game folder.
+- How it works, how to build it and what is missing: [docs/HANDOFF.md](docs/HANDOFF.md).
+- Licence: GPL-3.0, like the original. All credit for the app itself goes to [Zagrios and the contributors](https://github.com/Zagrios/bs-manager/graphs/contributors).
+
+The original README follows.
+
+---
+
 <a name="readme-top"></a>
 
 <!-- PROJECT SHIELDS -->

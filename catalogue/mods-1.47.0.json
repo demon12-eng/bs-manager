@@ -1,0 +1,395 @@
+{
+    "gameVersion": "1.47.0",
+    "exceptions": [
+        {
+            "dll": "SabersCore.dll",
+            "problem": "CustomSaber.dll is missing",
+            "reason": "It is embedded in SabersCore.dll and loaded by its Plugin.cs. The old sabers were shown in the game."
+        },
+        {
+            "dll": "JDFixer.dll",
+            "problem": "Custom Campaigns.dll is missing",
+            "reason": "Optional. JDFixer only uses it if the mod CustomCampaigns is loaded."
+        },
+        {
+            "dll": "CustomJSONData.dll",
+            "problem": "ObstacleConvertV2_6_0AndEarlier on BeatmapDataLoader.ObstacleConverter.Convert",
+            "reason": "False alarm: CompatCheck confuses the nested ObstacleConverter classes of different namespaces."
+        }
+    ],
+    "mods": [
+        {
+            "folder": "bin/1.47.0/Release/Final",
+            "pinned": true,
+            "gameTest": "passed",
+            "license": "MIT",
+            "category": "essential",
+            "authors": [
+                "Kinsi55"
+            ],
+            "beatModsId": 186,
+            "source": {
+                "repository": "https://github.com/kinsi55/CS_BeatSaber_Camera2",
+                "commit": "ee82cfdccf432a00692fad46d32489768942571a",
+                "changes": "Our fork, see the cameraman repository"
+            }
+        },
+        {
+            "folder": "dist/source-mods/PlaylistsLib",
+            "gameTest": "passed",
+            "notes": "The 1.7.2 on BeatMods freezes the song menu of 1.47.0",
+            "license": "MIT",
+            "category": "library",
+            "authors": [
+                "Zingabopp"
+            ],
+            "beatModsId": 176,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/BeatSaberPlaylistsLib",
+                "commit": "141307e167b2d37118eeb9524ae754faaa6a33df",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/SabersCore",
+            "pinned": true,
+            "gameTest": "passed",
+            "notes": "Shows old .saber files again. Needs the shader bundles in UserData/AssetBundleLoadingTools.",
+            "license": "MIT",
+            "category": "library",
+            "authors": [
+                "qqrz997"
+            ],
+            "beatModsId": 431,
+            "source": {
+                "repository": "https://github.com/qqrz997/SabersCore",
+                "commit": "a2be20e0931f9710ddd3009a68943a759aec1aaa",
+                "changes": "patches/SabersCore.patch"
+            }
+        },
+        {
+            "folder": "dist/source-mods/CustomJSONData-official",
+            "gameTest": "passed",
+            "notes": "Official build for 1.46.0",
+            "license": "MIT",
+            "category": "library",
+            "authors": [
+                "Aeroluna"
+            ],
+            "beatModsId": 129,
+            "source": {
+                "repository": "https://github.com/Aeroluna/CustomJSONData",
+                "commit": "a7e346ae864b2a5597d8aa96cbaf65e53b3e7b5b",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/Heck",
+            "gameTest": "passed",
+            "license": "MIT",
+            "category": "library",
+            "authors": [
+                "Aeroluna"
+            ],
+            "beatModsId": 338,
+            "source": {
+                "repository": "https://github.com/Aeroluna/Heck",
+                "commit": "fb27877b40adbda980307603ffce171017d87144",
+                "changes": "patches/Heck.patch"
+            }
+        },
+        {
+            "folder": "dist/source-mods/Chroma",
+            "gameTest": "passed",
+            "license": "MIT",
+            "category": "lighting",
+            "authors": [
+                "Aeroluna"
+            ],
+            "beatModsId": 132,
+            "source": {
+                "repository": "https://github.com/Aeroluna/Heck",
+                "commit": "fb27877b40adbda980307603ffce171017d87144",
+                "changes": "patches/Heck.patch"
+            }
+        },
+        {
+            "folder": "dist/source-mods/NoodleExtensions",
+            "license": "MIT",
+            "category": "gameplay",
+            "authors": [
+                "Aeroluna"
+            ],
+            "beatModsId": 193,
+            "source": {
+                "repository": "https://github.com/Aeroluna/Heck",
+                "commit": "fb27877b40adbda980307603ffce171017d87144",
+                "changes": "patches/Heck.patch"
+            }
+        },
+        {
+            "folder": "dist/source-mods/JDFixer",
+            "license": "AGPL-3.0",
+            "category": "gameplay",
+            "authors": [
+                "Zephyr"
+            ],
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/JDFixer",
+                "commit": "bee85845ce2142357b647a96b9b59fd770ec5a64",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/BetterSongList",
+            "license": "MIT",
+            "category": "ui",
+            "authors": [
+                "Kinsi55"
+            ],
+            "beatModsId": 226,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/BeatSaber_BetterSongList",
+                "commit": "0e7038708123b88850d1802d3db03a2652f722b1",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/BetterSort",
+            "files": [
+                "Plugins/BetterSort.Accuracy.dll"
+            ],
+            "license": "MIT",
+            "category": "ui",
+            "authors": [
+                "nalulululuna"
+            ],
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/BetterSort",
+                "commit": "9ea8ee2feab7ce3b27fddf21a51944326d4baec4",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/BetterSort",
+            "files": [
+                "Plugins/BetterSort.LastPlayed.dll"
+            ],
+            "license": "MIT",
+            "category": "ui",
+            "authors": [
+                "nalulululuna"
+            ],
+            "beatModsId": 274,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/BetterSort",
+                "commit": "9ea8ee2feab7ce3b27fddf21a51944326d4baec4",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/PlayCount",
+            "license": "MIT",
+            "category": "ui",
+            "authors": [],
+            "beatModsId": 336,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/BeatSaber-BetterSongList-PlayCount",
+                "commit": "288d24c422ab8db693c7aeafa4690b4e70610083",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/BetterSongSearch",
+            "license": "MIT",
+            "category": "tweaks",
+            "authors": [
+                "Kinsi55"
+            ],
+            "beatModsId": 225,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/BeatSaber_BetterSongSearch",
+                "commit": "82bad6bb637e60605fd46cf6aa27a8d3d39b6b6f",
+                "changes": "patches/BeatSaber_BetterSongSearch.patch"
+            }
+        },
+        {
+            "folder": "dist/source-mods/PlaylistManager",
+            "license": "GPL-3.0",
+            "category": "essential",
+            "authors": [
+                "Meivyn"
+            ],
+            "beatModsId": 170,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/PlaylistManager",
+                "commit": "3c1ff3b86ada968fce1ca80f60ba67ef775e6c9f",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/BeatSaverDownloader",
+            "notes": "Bookmark sync with BeatSaver does not work in this build",
+            "license": "MIT",
+            "category": "essential",
+            "authors": [],
+            "beatModsId": 466,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/BeatSaverDownloader",
+                "commit": "89e30b22bca94b686bb9ec6862d0911b0aeef006",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/BeatSaverVoting",
+            "license": "MIT",
+            "category": "essential",
+            "authors": [],
+            "beatModsId": 99,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/BeatSaverVoting",
+                "commit": "e66a79e6318a090ab70e0e62d6fb7ad753fc4426",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/Tweaks55",
+            "license": "MIT",
+            "category": "tweaks",
+            "authors": [
+                "Kinsi55"
+            ],
+            "beatModsId": 208,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/BeatSaber_Tweaks55",
+                "commit": "ce7c89b931f62e782b4c2444f9c8922a18d105e6",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/BetterPause",
+            "license": "MIT",
+            "category": "cosmetic",
+            "authors": [],
+            "beatModsId": 290,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/BetterPause",
+                "commit": "13a9ee144e55ce0f219844d3a3d13e6538a44816",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/SongChartVisualizer",
+            "license": "GPL-3.0",
+            "category": "ui",
+            "authors": [],
+            "beatModsId": 117,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/SongChartVisualizer",
+                "commit": "777bec30faa32299a2c939c744f302ba60e6272e",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/Yoga-official",
+            "pinned": true,
+            "notes": "From the official BeatLeader 0.10.666 zip. BeatMods has another yoga.dll under the same version, which lacks functions that Reactive needs.",
+            "license": "no licence file found",
+            "category": "library",
+            "authors": [
+                "Hermanest"
+            ],
+            "beatModsId": 425,
+            "source": {
+                "repository": "https://github.com/BeatLeader/beatleader-mod",
+                "commit": "39bfd68579bffdebc7639370eeb466bcd9a0d660",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/Reactive",
+            "license": "no licence file found",
+            "category": "library",
+            "authors": [
+                "Hermanest"
+            ],
+            "beatModsId": 426,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/reactive-mono",
+                "commit": "67e126666e4257ed2758eea54951ee42962b0831",
+                "changes": "none"
+            }
+        },
+        {
+            "folder": "dist/source-mods/BeatLeader",
+            "notes": "It is not known whether the BeatLeader server accepts scores from this build. An official build with a higher version replaces it automatically.",
+            "license": "MIT",
+            "category": "other",
+            "authors": [
+                "NSGolova",
+                "Hermanest"
+            ],
+            "beatModsId": 268,
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/beatleader-mod",
+                "commit": "39bfd68579bffdebc7639370eeb466bcd9a0d660",
+                "changes": "patches/beatleader-mod.patch"
+            }
+        },
+        {
+            "folder": "dist/source-mods/AccSaber-variant-with-replay-check",
+            "notes": "The build that ignores replays",
+            "license": "GPL-3.0",
+            "category": "other",
+            "authors": [],
+            "source": {
+                "repository": "https://github.com/BeatSaber-Latest-Modpack/accsaber-reloaded-plugin",
+                "commit": "ae0121100e52b34296c0029cc52660045aa85e9d",
+                "changes": "patches/accsaber-reloaded-plugin.patch"
+            }
+        },
+        {
+            "folder": "dist/source-mods/SongPlayHistory-OUR-PORT",
+            "license": "MIT",
+            "category": "ui",
+            "authors": [
+                "qe201020335"
+            ],
+            "beatModsId": 118,
+            "source": {
+                "repository": "https://github.com/qe201020335/SongPlayHistory",
+                "commit": "daaef0aa4e9f2b6e261c8ae6145731236c3990b2",
+                "changes": "patches/SongPlayHistory.patch"
+            }
+        },
+        {
+            "folder": "dist/source-mods/AutoPauseStealth-OUR-PORT",
+            "license": "MIT",
+            "category": "tweaks",
+            "authors": [
+                "Aryetis"
+            ],
+            "beatModsId": 142,
+            "source": {
+                "repository": "https://github.com/Aryetis/AutoPauseStealth",
+                "commit": "f1a55736195dc2c765dc0169fc42136f711c98ec",
+                "changes": "New project file only"
+            }
+        },
+        {
+            "folder": "dist/source-mods/TimeSyncStutterFix-optional",
+            "notes": "Only if notes stutter. 1.47.0 may not need it.",
+            "license": "AGPL-3.0",
+            "category": "tweaks",
+            "authors": [
+                "nicoco007"
+            ],
+            "beatModsId": 330,
+            "source": {
+                "repository": "https://github.com/nicoco007/BeatSaber-TimeSyncStutterFix",
+                "commit": "935184283c1f738684df6e008403d3738fc81aa0",
+                "changes": "none"
+            }
+        }
+    ]
+}

@@ -3,6 +3,7 @@ import { app } from "electron";
 import { arePathsSameFileSystemLocation, copyDirectoryWithJunctions, deleteFolder, ensureFolderExist, resolveExistingFolder } from "../helpers/fs.helpers";
 import { tryit } from "../../shared/helpers/error.helpers";
 import { pathExistsSync } from "fs-extra";
+import identity from "shared/app-identity.json";
 import { StaticConfigurationService } from "./static-configuration.service";
 
 export class InstallationLocationService {
@@ -15,7 +16,7 @@ export class InstallationLocationService {
         return InstallationLocationService.instance;
     }
 
-    public readonly INSTALLATION_FOLDER = "BSManager";
+    public readonly INSTALLATION_FOLDER = identity.name;
     public readonly VERSIONS_FOLDER = "BSInstances";
 
     private readonly SHARED_CONTENT_FOLDER = "SharedContent";

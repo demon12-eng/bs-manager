@@ -42,6 +42,8 @@ export class OwnCatalogueService {
     private readonly utils: UtilsService;
 
     private loaded: LoadedCatalogue | null = null;
+    /** The last catalogue that could not be used, so it is not read and reported again for every file */
+    private failed: { stamp: string; error: Error } | null = null;
 
     private constructor() {
         this.installLocation = InstallationLocationService.getInstance();
@@ -66,8 +68,17 @@ export class OwnCatalogueService {
 
             const { mtimeMs, size } = await stat(filePath);
             const stamp = `${filePath}|${mtimeMs}|${size}`;
+            if (this.failed?.stamp === stamp) {
+                throw this.failed.error;
+            }
             if (this.loaded?.stamp !== stamp) {
-                this.loaded = this.index(folder, stamp, parseOwnCatalogue(await readFile(filePath, "utf-8")));
+                try {
+                    this.loaded = this.index(folder, stamp, parseOwnCatalogue(await readFile(filePath, "utf-8")));
+                } catch (error) {
+                    log.error("Could not use our own catalogue", filePath, error);
+                    this.failed = { stamp, error: error as Error };
+                    throw error;
+                }
             }
             return this.loaded;
         }
@@ -101,10 +112,7 @@ export class OwnCatalogueService {
     }
 
     private async loadOrNull(): Promise<LoadedCatalogue | null> {
-        return this.load().catch((error): null => {
-            log.error("Could not read our own catalogue", error);
-            return null;
-        });
+        return this.load().catch((): null => null);
     }
 
     private getPlatform(version: BSVersion): OwnPlatform {

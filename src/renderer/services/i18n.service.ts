@@ -6,6 +6,7 @@ import { getProperty } from "dot-prop";
 import { i18n } from "dateformat";
 import { createElement, Fragment } from "react";
 import { logRenderError } from "renderer";
+import { APP_NAME } from "shared/constants";
 import de from "../../../assets/jsons/translations/de.json";
 import en from "../../../assets/jsons/translations/en.json";
 import es from "../../../assets/jsons/translations/es.json";
@@ -19,6 +20,11 @@ import tl from "../../../assets/jsons/translations/tl.json";
 import uk from "../../../assets/jsons/translations/uk.json";
 import zh from "../../../assets/jsons/translations/zh.json";
 import zhTw from "../../../assets/jsons/translations/zh-tw.json";
+
+// The translations are kept as they are in BS Manager, so its updates can be merged without conflicts.
+const ORIGINAL_NAME = "BSManager";
+// These are about the original project: its supporters and its community
+const ABOUT_ORIGINAL = /^pages\.settings\.(patreon|discord)\./;
 
 type TranslationDictionary = Record<string, unknown>;
 
@@ -106,11 +112,19 @@ export class I18nService {
         this.configService.set("language" as DefaultConfigKey, this.getSupportedLanguages().includes(lang) ? lang : this.LANG_FALLBACK);
     }
 
+    private lookUp(translationKey: string): string {
+        const text: unknown = getProperty(this.dictionary, translationKey);
+        if (typeof text !== "string") {
+            return (text as string) ?? translationKey;
+        }
+        return ABOUT_ORIGINAL.test(translationKey) ? text : text.replaceAll(ORIGINAL_NAME, APP_NAME);
+    }
+
     public translate(translationKey: string, args?: Record<string, string>): string {
         let translated = this.cache.get(translationKey);
         if (!translated) {
             try {
-                translated = getProperty(this.dictionary, translationKey) ?? translationKey;
+                translated = this.lookUp(translationKey);
             } catch (error) {
                 // Invalid translationKey like strings containing "[]"
                 logRenderError(`Could not get property of ${translationKey}`, error);
@@ -131,7 +145,7 @@ export class I18nService {
     public translateElement(translationKey: string, args?: Record<string, JSX.Element>): JSX.Element {
         let translated = this.cache.get(translationKey);
         if (!translated) {
-            translated = getProperty(this.dictionary, translationKey) ?? translationKey;
+            translated = this.lookUp(translationKey);
             this.cache.set(translationKey, translated);
         }
 

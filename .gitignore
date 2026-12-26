@@ -32,3 +32,6 @@ pnpm-debug.log.*
 # externals
 externals/**/target/**
 assets/scripts/bs-downloader
+
+# Our own mod builds, made by tools/make-catalogue.mjs
+assets/own-mods

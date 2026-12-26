@@ -16,6 +16,7 @@ import { LocalMapsManagerService } from "./services/additional-content/maps/loca
 import { LocalPlaylistsManagerService } from "./services/additional-content/local-playlists-manager.service";
 import { LocalModelsManagerService } from "./services/additional-content/local-models-manager.service";
 import { APP_NAME } from "./constants";
+import { UPDATES_ENABLED } from "shared/constants";
 import { BSLauncherService } from "./services/bs-launcher/bs-launcher.service";
 import { IpcRequest } from "shared/models/ipc";
 import { LivShortcut } from "./services/liv/liv-shortcut.service";
@@ -134,7 +135,7 @@ if (!gotTheLock) {
         } else {
             const configService =  StaticConfigurationService.getInstance();
             const autoUpdate = configService.get("auto-update", AutoUpdate.ALWAYS);
-            const update = autoUpdate !== AutoUpdate.NEVER;
+            const update = UPDATES_ENABLED && autoUpdate !== AutoUpdate.NEVER;
             if (autoUpdate === AutoUpdate.ONCE) {
                 configService.set("auto-update", AutoUpdate.NEVER);
             }

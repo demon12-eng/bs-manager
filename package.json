@@ -1,6 +1,6 @@
 {
-    "name": "bs-manager",
-    "desktopName": "bs-manager",
+    "name": "saberdock",
+    "desktopName": "saberdock",
     "description": "Manage maps, mods and more for Beat Saber",
     "main": "./release/app/dist/main/main.js",
     "version": "1.6.0",
@@ -23,10 +23,10 @@
         "package:unsigned": "pnpm run build && cross-env SKIP_SIGNING=true CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder build --publish never --config electron-builder.config.js",
         "start": "tsx ./.erb/scripts/check-port-in-use.js && cross-env NODE_ENV=development electron-vite dev",
         "preview": "cross-env NODE_ENV=production electron-vite preview --skipBuild",
+        "catalogue": "tsx ./tools/make-catalogue.mjs",
         "test": "jest --testRegex \"src[\\\\/]__tests__[\\\\/].*\\.test\\.ts$\"",
         "test:unit": "jest ./src/__tests__/unit",
         "build:win": "pnpm run build && electron-builder --config electron-builder.config.js --publish never --win --x64",
-        "publish": "pnpm run build && electron-builder --config electron-builder.config.js --publish always --win --x64",
         "publish:linux": "pnpm run build && electron-builder --config electron-builder.config.js --publish never --linux --x64",
         "publish:flatpak": "pnpm run build && env DEBUG='@malept/flatpak-bundler' pnpm exec electron-builder --config electron-builder.config.js --publish never --linux flatpak",
         "update:patreon": "tsx ./.erb/scripts/update-patreon.js"
@@ -54,7 +54,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Zagrios/bs-manager.git"
+        "url": "git+https://github.com/demon12-eng/bs-manager.git"
     },
     "author": {
         "name": "Zagrios",
@@ -64,7 +64,7 @@
     "contributors": [],
     "license": "GPL-3.0-only",
     "bugs": {
-        "url": "https://github.com/Zagrios/bs-manager/issues"
+        "url": "https://github.com/demon12-eng/bs-manager/issues"
     },
     "keywords": [
         "downgrade",
@@ -72,7 +72,7 @@
         "beatsaber",
         "beat-saber"
     ],
-    "homepage": "https://github.com/Zagrios/bs-manager#readme",
+    "homepage": "https://github.com/demon12-eng/bs-manager#readme",
     "devDependencies": {
         "@electron/fuses": "^1.7.0",
         "@electron/notarize": "^2.3.0",

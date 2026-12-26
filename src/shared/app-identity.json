@@ -1,0 +1,9 @@
+{
+    "name": "SaberDock",
+    "packageName": "saberdock",
+    "appId": "io.saberdock.app",
+    "protocol": "saberdock",
+    "repository": "https://github.com/demon12-eng/bs-manager",
+    "originalRepository": "https://github.com/Zagrios/bs-manager",
+    "updatesEnabled": false
+}

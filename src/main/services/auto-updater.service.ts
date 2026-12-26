@@ -4,6 +4,7 @@ import { gt } from "semver";
 import { Progression } from "main/helpers/fs.helpers";
 import { Observable } from "rxjs";
 import { safeGt } from "shared/helpers/semver.helpers";
+import { UPDATES_ENABLED } from "shared/constants";
 
 export class AutoUpdaterService {
     private static instance: AutoUpdaterService;
@@ -21,6 +22,10 @@ export class AutoUpdaterService {
     }
 
     public async isUpdateAvailable(): Promise<boolean> {
+        if (!UPDATES_ENABLED) {
+            return false;
+        }
+
         return autoUpdater.checkForUpdates()
             .then(info => {
                 return !!info?.updateInfo && gt(
@@ -33,6 +38,10 @@ export class AutoUpdaterService {
     }
 
     public async getAvailableUpdate(): Promise<UpdateInfo | null> {
+        if (!UPDATES_ENABLED) {
+            return null;
+        }
+
         return autoUpdater.checkForUpdates().then(info => {
                 if (info?.updateInfo && safeGt(info.updateInfo.version, autoUpdater.currentVersion.version)) {
                     return info.updateInfo;

@@ -10,26 +10,41 @@ Related: the `cameraman` repository, expected in the folder next to this one. It
 
 ## Status (2026-12-25)
 
-- Base: upstream `6e20b30cb92fb0a80b6144b44bb934bf65e4556e`, 31 commits after v1.6.0. The app code on `main-own` is unchanged; only `docs/` files and `tools/` were added.
-- Install, build, lint and all tests work on Windows 11. The built app starts and shows its start page.
-- Not tested: downloading a game, installing mods, launching the game, the installer, Linux.
-- **Nothing has been pushed, so this work exists only on the laptop.** There is no fork on GitHub, because the login there had expired. To continue on another computer before that is fixed, copy the folder, or run `git bundle create own.bundle --all` and clone from that file.
-- Node was not installed on the laptop. A portable copy in a temporary folder was used, so install Node 24 first. If pnpm then complains about the store location, let it recreate `node_modules`.
+Working name: **SaberDock**. Name, app ID, link handler and repository address are in one file, `src/shared/app-identity.json`. The page titles in `src/renderer/*.html` and the Linux folder in `electron-builder.config.js` repeat the name.
+
+Base: upstream `6e20b30cb92fb0a80b6144b44bb934bf65e4556e`, 31 commits after v1.6.0.
+
+Done:
+
+- **Own identity.** Own name, icon, app ID, settings folder and install folder, so it can sit next to an installed BS Manager. It never updates itself (`updatesEnabled`), because the original's update address would replace it. Not signed. It does not take over `.bplist` files.
+- **Our own mods are installed from a catalogue**, together with BeatMods. Ours is used unless BeatMods has a higher version, or always if the entry is `pinned`. Every zip and file is checked with SHA-256. Only files in `Plugins`, `Libs` and `UserData` are allowed.
+- **Installing is safer.** Outdated BSIPA backups are moved to `IPA Backups (outdated)` before `IPA.exe -n` runs, removing BSIPA is refused if it would restore an old game file, and mods that failed are named.
+- **Faster:** four downloads at a time, unknown files are asked for once, and no update window at the start.
+
+Tried in the built app with a made-up 1.47.0 folder that had an outdated backup: 27 mods installed in 7 seconds, all recognised afterwards, 14 of them ours, and the game file was not touched.
+
+**Not tested:** a real game folder, starting the game, downloading a game, the installer, Linux.
 
 | Branch or remote | Purpose |
 |---|---|
 | `main-own` | Our main branch |
 | `master` | Untouched copy of upstream |
-| `feature/own-catalogue` | First small piece, waiting for review, see below |
 | `upstream` | Remote, github.com/Zagrios/bs-manager |
 
-### Branch `feature/own-catalogue`
+## The catalogue of our own mods
 
-Reads `own-catalogue.json` from the BSManager install folder and lists its mods for the current game version below the BeatMods list. It is for display only and does not change how mods are selected or installed. Without the file, nothing is shown. A damaged file is rejected as a whole, with the reason on screen.
+```powershell
+pnpm run catalogue --game 1.47.0
+```
 
-Format: section 4 of the plan. Only `schema`, `id`, `name`, `summary`, `license` and, per version, `version`, `revision`, `gameVersions`, `platforms`, `status`, `source` and `checks` are read so far. `file`, `contents`, `dependencies` and `sequence` are not checked yet, and there is no signature check.
+- Reads `catalogue/mods-1.47.0.json`: which build folders in `../cameraman` to use, licence, source commit and test state.
+- Runs CompatCheck on every DLL, checks that every dependency exists, and writes the zips and `own-catalogue.json` to `assets/own-mods`. That folder is not in git but goes into the packaged app.
+- Run it again after building a mod. Changed files get a new revision, unchanged ones stay as they are.
+- A mod with a problem is written as `blocked` and not offered. If CompatCheck is wrong, add an entry with a reason under `exceptions`.
+- `gameTest` is only `passed` if someone used exactly that build in the game. **Set it back when a build changes.** Everything else shows as "Ours, untested".
+- Another catalogue can be put in the folder `OwnMods` inside the install folder. It is used instead of the bundled one.
 
-Checked on 2026-12-25: 21 new tests, all 458 tests pass, and seen working in the app with a made-up instance and catalogue. The texts are English only.
+New game version: build the mods in `cameraman`, copy the definitions file to the new version number, run the tool.
 
 ## Build and run
 
@@ -43,23 +58,23 @@ pnpm run test --maxWorkers=2
 pnpm run lint
 ```
 
-Results on 2026-12-25: 48 test suites, 437 tests passed, 6 skipped (Linux only or similar), lint without errors.
+Results on 2026-12-25: 50 test suites, 502 tests passed, 6 skipped, lint without errors.
 
 - With little free memory, set `NODE_OPTIONS=--max-old-space-size=2048` and add `--child-concurrency=1` to the install.
-- `pnpm exec tsc --noEmit` reports 88 errors in upstream's own code. Upstream does not run it, so only watch for new ones.
+- `pnpm exec tsc --noEmit --pretty false` reports errors in upstream's own code, 17 of them in `src`. Upstream does not run it, so only watch for new ones.
 - Unpacked, unsigned app in `release/build/win-unpacked`:
   `SKIP_SIGNING=true CSC_IDENTITY_AUTO_DISCOVERY=false pnpm exec electron-builder build --dir --win --x64 --publish never --config electron-builder.config.js`
-- **Never run `pnpm run publish`.** It is set to upload to upstream's repository.
+- There is no `publish` script any more. The original one uploads to upstream's repository.
 
 ### Start it safely
 
-`pnpm start` runs the development version. Every normal start registers the `bsmanager://` link handler in Windows and uses the settings and folders of an installed BS Manager. For a quick check without side effects (Git Bash):
+`pnpm start` runs the development version. Every normal start registers the `saberdock://` link handler in Windows. For a quick check without side effects (Git Bash):
 
 ```sh
 SAFE_START_DIR="C:/some/empty/folder" NODE_ENV=production node_modules/electron/dist/electron.exe -r ./tools/safe-start.cjs .
 ```
 
-It starts hidden, keeps all its files in that folder, saves a screenshot and exits after 20 seconds.
+It starts hidden, keeps all its files in that folder, saves a screenshot and exits after 20 seconds. `SAFE_START_SCRIPT` names a file with JavaScript to run in the window, for example to install mods into a made-up game folder.
 
 ### What the install scripts do
 
@@ -76,21 +91,18 @@ Read before running, nothing suspicious found. `preinstall` checks for pnpm. `po
 
 ### Open, for the owner
 
-1. Name and icon. Do not share it as "BSManager".
-2. Private use only, or shared with others? Sharing means publishing the source and taking care of the licences of the mods.
-3. Default mod source. Recommended: ours first, BeatMods as an option.
-4. Which GitHub account hosts the fork and the catalogue.
-5. Is Linux and Oculus support needed? Keeping it costs little now.
+1. Is the name SaberDock fine?
+2. Should builds of the app and the mods be offered for download? Only the source is public. Reactive and Yoga have no licence file, so ask their author first.
+3. Is Linux and Oculus support needed? Keeping it costs little now.
 
 ## Pitfalls
 
-- **Our build is not yet separate from the original.** It has the same name, app ID, settings folder and update address. By default the app updates itself at the start, so an installed build of ours would replace itself with upstream's next release, and share its settings with an installed BS Manager. Change this before installing it anywhere.
-- **Do not use it on the owner's real game folders yet.** It runs `IPA.exe -n`, which can restore an outdated backup and break the game (plan, section 3).
-- "All mods have been installed" is also shown when a mod failed.
-- Mods we built ourselves do not show up as installed, because only BeatMods is asked.
+- **Try it on a copy of a game folder first.** It has not been used on a real one.
+- Our SabersCore needs shader bundles in `UserData/AssetBundleLoadingTools`, which are not in its zip. The owner's 1.47.0 folder has them.
+- The translations still say "BSManager". `i18n.service.ts` replaces the name when the text is shown, so upstream changes merge without conflicts.
 - A new game version is not recognised until it is in the version list, which comes from upstream's GitHub.
 - The wiki in `docs/wiki` has paths that are too long for Windows. Without `core.longpaths` the checkout fails after the clone. If that happened: `git config core.longpaths true`, `git reset`, `git restore --source=HEAD :/`.
-- The workflow `docs.yaml` publishes `docs/wiki` as a GitHub wiki on a push to `master`. Review `.github/workflows` before the first push.
+- Four upstream files in `.github` were removed on purpose: publishing the wiki, Linux releases, the supporter list and funding. Do not bring them back in a merge.
 - Starting the app from this folder can rewrite `assets/jsons/bs-versions.json` with upstream's latest list. Do not commit that by accident.
 - The tests stop with "not built yet" until `pnpm run build` has run once.
 - One test starts the prebuilt, unsigned `bs-downloader.exe` with invalid input. It does not use the network.
@@ -107,4 +119,9 @@ Then install, build and test again, and check whether `package.json` scripts cha
 
 ## Next steps
 
-See section 7 of the plan. First: the owner's decisions above, then our own identity, then the install fixes.
+1. Try it with a copy of a real 1.47.0 folder, then start the game from it.
+2. Signature for the catalogue, and downloading it instead of bundling it.
+3. Check native DLLs too. CompatCheck does not see them.
+4. Our own list of game versions, with upstream as a fallback.
+
+Section 7 of the plan lists the remaining small steps.

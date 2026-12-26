@@ -1,13 +1,18 @@
-const skipSigning = process.env.SKIP_SIGNING === "true";
+const identity = require("./src/shared/app-identity.json");
+
+// We have no certificate. The original project signs with its own.
+const skipSigning = true;
 
 const config = {
     extraResources: [
         "./assets/jsons/bs-versions.json",
         "./assets/jsons/patreons.json",
-        "./assets/proto/song_details_cache_v1.proto"
+        "./assets/proto/song_details_cache_v1.proto",
+        // Made by tools/make-catalogue.mjs, not part of the repository
+        "./assets/own-mods"
     ],
-    productName: "BSManager",
-    appId: "io.bsmanager.bsmanager",
+    productName: identity.name,
+    appId: identity.appId,
     asarUnpack: "**\\*.{node,dll}",
     files: [
         "dist/**/*",
@@ -20,10 +25,7 @@ const config = {
         signExecutable: !skipSigning,
         signtoolOptions: skipSigning
             ? null
-            : {
-                  signingHashAlgorithms: ["sha256"],
-                  certificateSha1: "d55f8cda15bd9cba76ea796b9504860b16c7f46e",
-              },
+            : { signingHashAlgorithms: ["sha256"] },
         target: [
             "nsis",
             "nsis-web"
@@ -47,9 +49,9 @@ const config = {
             "./assets/scripts/bs-downloader"
         ],
         protocols: {
-            name: "BSManager",
+            name: identity.name,
             schemes: [
-                "bsmanager",
+                identity.protocol,
                 "beatsaver",
                 "bsplaylist",
                 "modelsaber",
@@ -75,7 +77,7 @@ const config = {
             // Audio output
             "--socket=pulseaudio",
             // Read/write home directory access
-            "--filesystem=~/BSManager:create", // Default BSManager installation folder
+            "--filesystem=~/SaberDock:create", // Default installation folder
             "--filesystem=~/.steam/steam/steamapps:ro", // for the libraryfolders.vdf
             "--filesystem=~/.steam/steam/steamapps/common:create", // Steam game folder
             "--filesystem=~/.steam/steam/steamapps/common/Beat Saber:create", // For installing mods/maps to original Beat Saber version
@@ -95,18 +97,9 @@ const config = {
         buildResources: "assets",
         output: "release/build",
     },
-    publish: {
-        provider: "github",
-        owner: "Zagrios",
-    },
-    fileAssociations: [
-        {
-            ext: "bplist",
-            description: "Beat Saber Playlist (BSManager)",
-            icon: "./assets/bsm_file.ico",
-            role: "Viewer",
-        },
-    ],
+    // No releases of our own yet, and never upload to those of the original project
+    publish: null,
+    // No file associations: .bplist files stay with an installed BS Manager
 };
 
 module.exports = config;

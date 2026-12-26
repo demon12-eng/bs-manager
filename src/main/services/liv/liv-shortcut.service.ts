@@ -1,3 +1,4 @@
+import identity from "shared/app-identity.json";
 import { BSLauncherService } from "../bs-launcher/bs-launcher.service";
 import { LivEntry, LivService } from "./liv.service";
 import { LaunchOption } from "shared/models/bs-launch";
@@ -21,7 +22,7 @@ export class LivShortcut {
         return LivShortcut.instance;
     }
 
-    private readonly LIV_ID_PREFIX = "BSManager";
+    private readonly LIV_ID_PREFIX = identity.name;
 
     private readonly liv: LivService;
     private readonly launcher: BSLauncherService;

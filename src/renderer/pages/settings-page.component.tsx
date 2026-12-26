@@ -48,7 +48,7 @@ import { tryit } from "shared/helpers/error.helpers";
 import { InstallationLocationService } from "renderer/services/installation-location.service";
 import { AutoUpdaterService } from "renderer/services/auto-updater.service";
 import { OculusDownloaderService } from "renderer/services/bs-version-download/oculus-downloader.service";
-import { DISCORD_URL } from "shared/constants";
+import { DISCORD_URL, GITHUB_URL, UPDATES_ENABLED } from "shared/constants";
 import { AutoUpdate } from "shared/models/config";
 import { isCloseOnLaunchSupported } from "renderer/helpers/close-on-launch-setting.helper";
 import { SettingFolderInput } from "renderer/components/settings/setting-folder-input.component";
@@ -305,9 +305,9 @@ export function SettingsPage() {
     };
 
     const openSupportPage = () => linkOpener.open("https://www.patreon.com/bsmanager");
-    const openGithub = () => linkOpener.open("https://github.com/Zagrios/bs-manager");
-    const openReportBug = () => linkOpener.open("https://github.com/Zagrios/bs-manager/issues/new?template=1-bug-report.yaml");
-    const openRequestFeatures = () => linkOpener.open("https://github.com/Zagrios/bs-manager/issues/new?template=2-feature-request.yaml");
+    const openGithub = () => linkOpener.open(GITHUB_URL);
+    const openReportBug = () => linkOpener.open(`${GITHUB_URL}/issues`);
+    const openRequestFeatures = () => linkOpener.open(`${GITHUB_URL}/issues`);
     const openDiscord = () => linkOpener.open(DISCORD_URL);
     const openTwitter = () => linkOpener.open("https://twitter.com/BSManager_");
 
@@ -766,7 +766,7 @@ function AdvancedSettings() {
 
     const advancedItems: Item[] = [];
 
-    if (window.electron.platform === "win32") {
+    if (UPDATES_ENABLED && window.electron.platform === "win32") {
         advancedItems.push({
             checked: autoUpdate === AutoUpdate.ALWAYS,
             text: t.text("pages.settings.advanced.auto-update.title"),

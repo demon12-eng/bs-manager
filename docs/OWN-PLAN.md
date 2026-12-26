@@ -266,7 +266,7 @@ Bold ones are used in the current 1.47.0 setup. The build report in the camerama
 
 ## 7. Next steps
 
-Each step is small enough to review and test on its own.
+Each step is small enough to review and test on its own. **Steps 1 to 4, 6, 7, 9 and 10 are done** (2026-12-25, see `HANDOFF.md`). Step 5 was not needed: our mods are merged into the BeatMods list instead.
 
 1. **Owner decides:** name and icon, private or shared, default mod source. See `HANDOFF.md`.
 2. **Own identity:** name, app ID, settings folder, install folder, link handler and update address. Turn updates off until we have releases of our own. Do this before anyone runs our build next to the original.

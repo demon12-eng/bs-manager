@@ -88,16 +88,16 @@ describe("BSManager shortcut targets", () => {
 
     it("uses the host Flatpak launcher and app ID for Steam and desktop shortcuts", () => {
         process.env.container = "flatpak";
-        process.env.FLATPAK_ID = "io.bsmanager.bsmanager";
+        process.env.FLATPAK_ID = "io.saberdock.app";
         (app.getPath as jest.Mock).mockReturnValue("/app/bin/bsmanager");
 
         expect(buildSteamShortcutData("Beat Saber", "/icon.png", launchLink)).toEqual(expect.objectContaining({
             Exe: "/usr/bin/flatpak",
             StartDir: "/",
-            LaunchOptions: `"run" "io.bsmanager.bsmanager" "${launchLink}"`,
+            LaunchOptions: `"run" "io.saberdock.app" "${launchLink}"`,
         }));
         expect(buildLinuxDesktopEntry("Beat Saber", "/icon.png", launchLink)).toContain(
-            'Exec="/usr/bin/flatpak" "run" "io.bsmanager.bsmanager" "bsmanager://launch/?version=1.45.2&versionName=My+version&command=gamescope+%%25command%%25&desktopMode=true"'
+            'Exec="/usr/bin/flatpak" "run" "io.saberdock.app" "bsmanager://launch/?version=1.45.2&versionName=My+version&command=gamescope+%%25command%%25&desktopMode=true"'
         );
     });
 
@@ -116,7 +116,7 @@ describe("BSManager shortcut targets", () => {
         process.env.container = "flatpak";
 
         expect(buildSteamShortcutData("Beat Saber", "/icon.png", launchLink).LaunchOptions)
-            .toBe(`"run" "io.bsmanager.bsmanager" "${launchLink}"`);
+            .toBe(`"run" "io.saberdock.app" "${launchLink}"`);
     });
 
     it("stores the persistent AppImage path instead of its temporary mount", () => {
