@@ -81,7 +81,7 @@ Read before running, nothing suspicious found. `preinstall` checks for pnpm. `po
 - Mods we built ourselves do not show up as installed, because only BeatMods is asked.
 - A new game version is not recognised until it is in the version list, which comes from upstream's GitHub.
 - The wiki in `docs/wiki` has paths that are too long for Windows. Without `core.longpaths` the clone ends with "unable to checkout working tree".
-- Paths in `docs/wiki` and the workflow `docs.yaml` publish upstream's wiki on a push to `master`. Review `.github/workflows` before the first push.
+- The workflow `docs.yaml` publishes `docs/wiki` as a GitHub wiki on a push to `master`. Review `.github/workflows` before the first push.
 - The tests stop with "not built yet" until `pnpm run build` has run once.
 - One test starts the prebuilt, unsigned `bs-downloader.exe` with invalid input. It does not use the network.
 
