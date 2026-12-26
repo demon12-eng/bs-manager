@@ -154,6 +154,7 @@ Rules:
 - **`contents`** is the complete file list. Any other file is an error. Allowed folders: `Plugins`, `Libs`, `IPA`, `UserData`, and the game folder root only for BSIPA. Never `.url` or `.ini`, because BSIPA then refuses to load any mod.
 - **`md5`** is only there because it also helps to recognise a file that BeatMods knows.
 - **`status`** is `testing`, `offered` or `blocked`. A blocked version stays in the file with its reason, so the app can warn people who have it.
+- **`compatCheck`** and **`gameTest`** are `passed`, `failed` or `untested`.
 - **`scoreSubmission`** is `official-only`, `unknown`, `works` or `not-applicable`.
 - A published version is never changed. A fix is a new revision.
 
@@ -272,7 +273,7 @@ Each step is small enough to review and test on its own.
 3. **Fix the install result:** report failed mods, reject unexpected files. Useful for upstream too.
 4. **Protect against old BSIPA backups**, with tests on a fake game folder.
 5. **Source interface:** move BeatMods behind `ModSource` without changing behaviour.
-6. **Catalogue reader:** see `HANDOFF.md` for its state.
+6. **Catalogue reader:** a first, display-only version is on branch `feature/own-catalogue`. Review it and merge or change it.
 7. **Catalogue tool:** a script that takes the mod folders in the cameraman repository, runs CompatCheck and writes entries with hashes.
 8. **Native DLL check** for the gate.
 9. **Install from the catalogue** with SHA-256, and recognise our mods as installed.

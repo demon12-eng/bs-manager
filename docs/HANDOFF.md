@@ -13,20 +13,29 @@ Related: the `cameraman` repository, expected in the folder next to this one. It
 - Base: upstream `6e20b30cb92fb0a80b6144b44bb934bf65e4556e`, 31 commits after v1.6.0. The app code on `main-own` is unchanged; only `docs/` files and `tools/` were added.
 - Install, build, lint and all tests work on Windows 11. The built app starts and shows its start page.
 - Not tested: downloading a game, installing mods, launching the game, the installer, Linux.
-- Nothing has been pushed. There is no fork on GitHub, because the GitHub login on the laptop had expired.
+- **Nothing has been pushed, so this work exists only on the laptop.** There is no fork on GitHub, because the login there had expired. To continue on another computer before that is fixed, copy the folder, or run `git bundle create own.bundle --all` and clone from that file.
+- Node was not installed on the laptop. A portable copy in a temporary folder was used, so install Node 24 first. If pnpm then complains about the store location, let it recreate `node_modules`.
 
 | Branch or remote | Purpose |
 |---|---|
 | `main-own` | Our main branch |
 | `master` | Untouched copy of upstream |
+| `feature/own-catalogue` | First small piece, waiting for review, see below |
 | `upstream` | Remote, github.com/Zagrios/bs-manager |
+
+### Branch `feature/own-catalogue`
+
+Reads `own-catalogue.json` from the BSManager install folder and lists its mods for the current game version below the BeatMods list. It is for display only and does not change how mods are selected or installed. Without the file, nothing is shown. A damaged file is rejected as a whole, with the reason on screen.
+
+Format: section 4 of the plan. Only `schema`, `id`, `name`, `summary`, `license` and, per version, `version`, `revision`, `gameVersions`, `platforms`, `status`, `source` and `checks` are read so far. `file`, `contents`, `dependencies` and `sequence` are not checked yet, and there is no signature check.
+
+Checked on 2026-12-25: 21 new tests, all 458 tests pass, and seen working in the app with a made-up instance and catalogue. The texts are English only.
 
 ## Build and run
 
-Needs Node 24 and pnpm 10.34.4. Used here: Node 24.24.0. Rust is only needed to rebuild the programs in `externals`; Windows uses the prebuilt ones in `assets/scripts`.
+Needs Node 24 and pnpm 10.34.4. Used here: Node 24.24.0. Clone with `git clone -c core.longpaths=true …`, see Pitfalls. Rust is only needed to rebuild the programs in `externals`; Windows uses the prebuilt ones in `assets/scripts`.
 
 ```powershell
-git config core.longpaths true          # once per clone, see Pitfalls
 npm install -g pnpm@10.34.4
 pnpm install --frozen-lockfile
 pnpm run build                          # must come before the tests
@@ -75,13 +84,14 @@ Read before running, nothing suspicious found. `preinstall` checks for pnpm. `po
 
 ## Pitfalls
 
-- **Our build is not yet separate from the original.** It has the same name, app ID, settings folder and update address. An installed build of ours would offer or install upstream's next release over itself, and share its settings with an installed BS Manager. Change this before installing it anywhere.
+- **Our build is not yet separate from the original.** It has the same name, app ID, settings folder and update address. By default the app updates itself at the start, so an installed build of ours would replace itself with upstream's next release, and share its settings with an installed BS Manager. Change this before installing it anywhere.
 - **Do not use it on the owner's real game folders yet.** It runs `IPA.exe -n`, which can restore an outdated backup and break the game (plan, section 3).
 - "All mods have been installed" is also shown when a mod failed.
 - Mods we built ourselves do not show up as installed, because only BeatMods is asked.
 - A new game version is not recognised until it is in the version list, which comes from upstream's GitHub.
-- The wiki in `docs/wiki` has paths that are too long for Windows. Without `core.longpaths` the clone ends with "unable to checkout working tree".
+- The wiki in `docs/wiki` has paths that are too long for Windows. Without `core.longpaths` the checkout fails after the clone. If that happened: `git config core.longpaths true`, `git reset`, `git restore --source=HEAD :/`.
 - The workflow `docs.yaml` publishes `docs/wiki` as a GitHub wiki on a push to `master`. Review `.github/workflows` before the first push.
+- Starting the app from this folder can rewrite `assets/jsons/bs-versions.json` with upstream's latest list. Do not commit that by accident.
 - The tests stop with "not built yet" until `pnpm run build` has run once.
 - One test starts the prebuilt, unsigned `bs-downloader.exe` with invalid input. It does not use the network.
 
