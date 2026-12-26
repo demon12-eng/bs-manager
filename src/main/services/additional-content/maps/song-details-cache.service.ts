@@ -1,4 +1,6 @@
 import path from "path";
+import { promisify } from "util";
+import { unzip } from "zlib";
 import { ensureDirSync, existsSync, readFile, writeFile } from "fs-extra";
 import { BehaviorSubject, Observable, catchError, filter, lastValueFrom, of, take, timeout } from "rxjs";
 import { RequestService } from "../../request.service";
@@ -8,9 +10,7 @@ import log from "electron-log";
 import protobuf from "protobufjs";
 import { UtilsService } from "../../utils.service";
 import { SongDetails } from "shared/models/maps/song-details-cache/song-details-cache.model";
-import { inflate } from "pako";
-import { RawSongDetailsCache } from "shared/models/maps/song-details-cache/raw-song-details-cache.model";
-import { RawSongDetailsDeserializer } from "shared/models/maps/song-details-cache/raw-song-details-deserializer.class";
+import { PackedSongDetails } from "shared/models/maps/song-details-cache/packed-song-details.class";
 import { StaticConfigurationService } from "main/services/static-configuration.service";
 
 export class SongDetailsCacheService {
@@ -36,8 +36,7 @@ export class SongDetailsCacheService {
     private readonly request: RequestService;
     private readonly utils: UtilsService;
 
-    private songDetailsCache: Record<string, SongDetails> = {};
-    private songDetailsIdIndex: Record<string, SongDetails> = {};
+    private songs: PackedSongDetails | null = null;
     private readonly _loaded$ = new BehaviorSubject<boolean>(null);
 
     private constructor(){
@@ -54,15 +53,13 @@ export class SongDetailsCacheService {
         await this.downloadCacheFile(etag).then(etag => {
             this.staticConfig.set(this.etagKey, etag);
             log.info("SongDetailsCache downloaded");
-            this.songDetailsIdIndex = this.createIdIndex(this.songDetailsCache);
-            log.info("SongDetailsIdIndex created");
         }).catch(err => {
             log.error("Unable to download cache file", err);
         });
 
-        this.readProtoMessageCacheFile(this.PROTO_CACHE_PATH).then(cache => {
-            this.songDetailsCache = cache;
-            log.info("SongDetailsCache loaded");
+        this.readProtoMessageCacheFile(this.PROTO_CACHE_PATH).then(songs => {
+            this.songs = songs;
+            log.info("SongDetailsCache loaded", songs.size);
         }).catch(err => {
             log.error("Failed to read cache file", this.PROTO_CACHE_PATH, err);
         }).finally(() => {
@@ -70,35 +67,9 @@ export class SongDetailsCacheService {
         })
     }
 
-    private createIdIndex(songDetailsCache: Record<string, SongDetails>): Record<string, SongDetails> {
-        const res: Record<string, SongDetails> = {};
-        // eslint-disable-next-line guard-for-in
-        for(const hash in songDetailsCache){
-            res[songDetailsCache[hash].id] = songDetailsCache[hash];
-        }
-        return res;
-    }
-
-    private async readProtoMessageCacheFile(filePath: string): Promise<Record<string, SongDetails>> {
+    private async readProtoMessageCacheFile(filePath: string): Promise<PackedSongDetails> {
         const protobufRoot = protobuf.loadSync(this.getProtoShemaPath());
-        const cacheMessage = protobufRoot.lookupType("SongDetailsCache");
-
-        const buffer = await readFile(filePath);
-
-        const messageBuffer = cacheMessage.decode(buffer);
-        const messageObj = cacheMessage.toObject(messageBuffer) as RawSongDetailsCache;
-
-        const res: Record<string, SongDetails> = {};
-
-        RawSongDetailsDeserializer.setUploadersList(messageObj.uploaders);
-        RawSongDetailsDeserializer.setDifficultyLabels(messageObj.difficultyLabels);
-
-        for(const rawSong of messageObj.songs){
-            const deserialized = RawSongDetailsDeserializer.deserialize(rawSong);
-             res[deserialized.hash.toLowerCase()] = deserialized;
-        }
-
-        return res;
+        return new PackedSongDetails(protobufRoot, await readFile(filePath));
     }
 
     /**
@@ -113,7 +84,7 @@ export class SongDetailsCacheService {
 
         ensureDirSync(path.dirname(this.PROTO_CACHE_PATH));
 
-        await writeFile(this.PROTO_CACHE_PATH, inflate(buffer), { encoding: "binary" });
+        await writeFile(this.PROTO_CACHE_PATH, await promisify(unzip)(buffer));
 
         return newEtag;
     }
@@ -180,11 +151,11 @@ export class SongDetailsCacheService {
     }
 
     public getSongDetails(hash: string): SongDetails | undefined {
-        return this.songDetailsCache[hash.toLowerCase()];
+        return this.songs?.getByHash(hash);
     }
 
     public getSongDetailsById(id: string): SongDetails | undefined {
-        return this.songDetailsIdIndex[id.toLowerCase()];
+        return this.songs?.getById(id);
     }
 
 }

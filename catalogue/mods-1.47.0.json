@@ -21,7 +21,6 @@
         {
             "folder": "bin/1.47.0/Release/Final",
             "pinned": true,
-            "gameTest": "passed",
             "license": "MIT",
             "category": "essential",
             "authors": [

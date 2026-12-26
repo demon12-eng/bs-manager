@@ -20,6 +20,7 @@ Done:
 - **Our own mods are installed from a catalogue**, together with BeatMods. Ours is used unless BeatMods has a higher version, or always if the entry is `pinned`. Every zip and file is checked with SHA-256. Only files in `Plugins`, `Libs` and `UserData` are allowed.
 - **Installing is safer.** Outdated BSIPA backups are moved to `IPA Backups (outdated)` before `IPA.exe -n` runs, removing BSIPA is refused if it would restore an old game file, and mods that failed are named.
 - **Faster:** four downloads at a time, unknown files are asked for once, and no update window at the start.
+- **Less memory:** the database of all BeatSaver songs stays packed (`packed-song-details.class.ts`) and only songs that are looked up are unpacked. The app uses about 385 MB instead of 650 MB on the start page, and loading it takes 0.25 instead of 3.3 seconds. Compared with the old code for all 147,728 songs, no difference. This also fixes looking up playlist songs by their BeatSaver key, which never worked because the index was made before the data was loaded. Both would be useful upstream.
 
 Tried in the built app with a made-up 1.47.0 folder that had an outdated backup: 27 mods installed in 7 seconds, all recognised afterwards, 14 of them ours, and the game file was not touched.
 
@@ -58,7 +59,7 @@ pnpm run test --maxWorkers=2
 pnpm run lint
 ```
 
-Results on 2026-12-25: 50 test suites, 502 tests passed, 6 skipped, lint without errors.
+Results on 2026-12-25: 51 test suites, 506 tests passed, 6 skipped, lint without errors.
 
 - With little free memory, set `NODE_OPTIONS=--max-old-space-size=2048` and add `--child-concurrency=1` to the install.
 - `pnpm exec tsc --noEmit --pretty false` reports errors in upstream's own code, 17 of them in `src`. Upstream does not run it, so only watch for new ones.
