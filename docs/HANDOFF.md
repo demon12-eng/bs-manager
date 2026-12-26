@@ -24,7 +24,9 @@ Done:
 
 Tried in the built app with a made-up 1.47.0 folder that had an outdated backup: 27 mods installed in 7 seconds, all recognised afterwards, 14 of them ours, and the game file was not touched.
 
-**Not tested:** a real game folder, starting the game, downloading a game, the installer, Linux.
+Installed on the main PC on 2026-12-25 next to BS Manager, with a separate full copy of 1.47.0 as its instance. It starts there and finds the copy.
+
+**Not tested:** starting the game from it, installing mods in a real folder, downloading a game, the installer, Linux.
 
 | Branch or remote | Purpose |
 |---|---|
