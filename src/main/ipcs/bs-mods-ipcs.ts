@@ -16,8 +16,8 @@ ipc.on("bs-mods.get-installed-mods", (args, reply) => {
     reply(from(modsManager.getInstalledMods(args)));
 });
 
-ipc.on("bs-mods.get-own-catalogue-mods", (args, reply) => {
-    reply(from(OwnCatalogueService.getInstance().getMods(args)));
+ipc.on("bs-mods.get-own-catalogue-notice", (args, reply) => {
+    reply(from(OwnCatalogueService.getInstance().getNotice(args)));
 });
 
 ipc.on("bs-mods.import-mods", (args, reply) => {

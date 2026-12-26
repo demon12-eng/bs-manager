@@ -102,9 +102,10 @@ export const ModsSlide = forwardRef<ModsSlideRef, Props>(({ version, isActive, o
         }
 
         setInstalling(() => true)
-        return lastValueFrom(modsManager.installMods(modsToInstall, version)).then(() => (
+        // Also after an error, because some of the mods can be installed by then
+        return lastValueFrom(modsManager.installMods(modsToInstall, version)).catch(noop).then(() => (
             loadMods()
-        )).catch(noop).finally(() => (
+        )).finally(() => (
             setInstalling(() => false)
         ));
     };
@@ -188,7 +189,7 @@ export const ModsSlide = forwardRef<ModsSlideRef, Props>(({ version, isActive, o
 
             if (isCancelled) return;
 
-            const status = await modsManager.getModsGridStatus();
+            const status = await modsManager.getModsGridStatus(version);
 
             if (isCancelled) return;
 

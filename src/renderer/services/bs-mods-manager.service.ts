@@ -7,7 +7,7 @@ import { NotificationService } from "./notification.service";
 import { Progression } from "main/helpers/fs.helpers";
 import { ProgressionInterface } from "shared/models/progress-bar";
 import { BbmFullMod, BbmModVersion } from "shared/models/mods/mod.interface";
-import { OwnCatalogueResult } from "shared/models/mods/own-catalogue.model";
+import { OwnCatalogueNotice } from "shared/models/mods/own-catalogue.model";
 import { EMPTY_MODS_STATE, getModsState, ModsState } from "shared/helpers/mods-plan.helpers";
 import { logRenderError } from "renderer";
 import { ModsGridStatus } from "shared/models/mods/mod-ipc.model";
@@ -47,8 +47,8 @@ export class BsModsManagerService {
         return this.ipcService.sendV2("bs-mods.get-installed-mods", version);
     }
 
-    public getOwnCatalogueMods(version: BSVersion): Observable<OwnCatalogueResult> {
-        return this.ipcService.sendV2("bs-mods.get-own-catalogue-mods", version);
+    public getOwnCatalogueNotice(version: BSVersion): Observable<OwnCatalogueNotice> {
+        return this.ipcService.sendV2("bs-mods.get-own-catalogue-notice", version);
     }
 
     public installMods(mods: BbmFullMod[], version: BSVersion): Observable<Progression> {
@@ -202,7 +202,7 @@ export class BsModsManagerService {
         }
     }
 
-    public async getModsGridStatus(): Promise<ModsGridStatus> {
+    public async getModsGridStatus(version: BSVersion): Promise<ModsGridStatus> {
 
         if(window.electron.platform === "linux"){
             const winePrefix = await lastValueFrom(this.linux.getWinePrefixPath());
@@ -213,7 +213,8 @@ export class BsModsManagerService {
         }
 
         const beatModsUp = await lastValueFrom(this.ipcService.sendV2("bs-mods.beatmods-up")).catch(() => false);
-        if (!beatModsUp) {
+        // Our own mods still work without BeatMods
+        if (!beatModsUp && !(await lastValueFrom(this.getAvailableMods(version)).catch((): BbmFullMod[] => []))?.length) {
             return ModsGridStatus.BEATMODS_DOWN;
         }
 

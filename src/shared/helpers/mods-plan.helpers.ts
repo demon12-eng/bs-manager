@@ -1,4 +1,5 @@
 import { BbmCategories, BbmFullMod, BbmModVersion, BbmStatus } from "shared/models/mods/mod.interface";
+import { compareOwnVersions } from "./own-catalogue.helpers";
 import { safeLt } from "./semver.helpers";
 
 export type ModsState = Readonly<{
@@ -82,12 +83,30 @@ export function isModOutdated(installedVersion: string | undefined, availableVer
     return !!installedVersion && safeLt(installedVersion, availableVersion);
 }
 
+/** Like isModOutdated, but also knows builds of the same version and changes between our mods and BeatMods. */
+export function isVersionOutdated(installed: BbmModVersion | undefined, available: BbmModVersion): boolean {
+    if (!installed || installed.id === available.id) {
+        return false;
+    }
+    if (installed.own && available.own) {
+        return compareOwnVersions(
+            { version: installed.modVersion, revision: installed.own.revision },
+            { version: available.modVersion, revision: available.own.revision },
+        ) < 0;
+    }
+    // Which of the two is offered was decided when the lists were merged, so follow that
+    if (installed.own || available.own) {
+        return true;
+    }
+    return isModOutdated(installed.modVersion, available.modVersion);
+}
+
 function findInstalled(state: ModsState, mod: BbmFullMod): BbmFullMod | undefined {
     return state.installed.find(installedMod => installedMod.mod.id === mod.mod.id);
 }
 
 export function getOutdatedMods(state: ModsState): BbmFullMod[] {
-    return state.mods.filter(mod => isModOutdated(findInstalled(state, mod)?.version.modVersion, mod.version.modVersion));
+    return state.mods.filter(mod => isVersionOutdated(findInstalled(state, mod)?.version, mod.version));
 }
 
 export function getDefaultSelectedMods(state: ModsState): BbmFullMod[] {
@@ -129,7 +148,7 @@ export function getModsToInstall(state: ModsState, selected: BbmFullMod[], { rei
             continue;
         }
         const installedMod = findInstalled(state, mod);
-        if (reinstall || !installedMod || isModOutdated(installedMod.version.modVersion, mod.version.modVersion)) {
+        if (reinstall || !installedMod || isVersionOutdated(installedMod.version, mod.version)) {
             toInstall.set(mod.mod.id, mod);
         }
     }

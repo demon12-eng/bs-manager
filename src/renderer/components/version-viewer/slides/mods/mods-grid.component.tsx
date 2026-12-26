@@ -6,8 +6,8 @@ import { BsmIcon } from "renderer/components/svgs/bsm-icon.component";
 import { getCorrectTextColor } from "renderer/helpers/correct-text-color";
 import { useThemeColor } from "renderer/hooks/use-theme-color.hook";
 import { useTranslationV2 } from "renderer/hooks/use-translation.hook";
-import { BbmCategories, BbmFullMod } from "shared/models/mods/mod.interface";
-import { getDependencyClosure } from "shared/helpers/mods-plan.helpers";
+import { BbmCategories, BbmFullMod, BbmModVersion } from "shared/models/mods/mod.interface";
+import { getDependencyClosure, isVersionOutdated } from "shared/helpers/mods-plan.helpers";
 import BeatConflictImg from "../../../../../../assets/images/apngs/beat-conflict.png";
 import { ModItem } from "./mod-item.component";
 
@@ -53,18 +53,14 @@ export function ModsGrid({ modsMap, installed, modsSelected, onModChange, moreIn
         new Set(getDependencyClosure(modsSelected, availableMods).map(mod => mod.version.id))
     ), [availableMods, modsSelected]);
 
+    // By mod and not by category, because one of our mods can be in another category than on BeatMods
+    const installedVersions = useMemo(() => (
+        new Map(Array.from(installed?.values() ?? []).flat().map(mod => [mod.mod.id, mod.version]))
+    ), [installed]);
+
     const selectedModIds = useMemo(() => new Set(modsSelected.map(mod => mod.mod.id)), [modsSelected]);
 
-    const installedModVersion = (key: BbmCategories, mod: BbmFullMod): string => {
-        if (!installed?.get(key)) {
-            return undefined;
-        }
-        const installedMod = installed.get(key).find(m => m.mod.id === mod.mod.id);
-        if (!installedMod) {
-            return undefined;
-        }
-        return installedMod.version.modVersion;
-    };
+    const installedModVersion = (mod: BbmFullMod): BbmModVersion | undefined => installedVersions.get(mod.mod.id);
 
     const isDependency = (mod: BbmFullMod): boolean => dependencyIds.has(mod.version.id);
 
@@ -122,7 +118,8 @@ export function ModsGrid({ modsMap, installed, modsSelected, onModChange, moreIn
                                 key={mod.mod.id}
                                 className="contents bg-light-main-color-3 dark:bg-main-color-1 text-main-color-1 dark:text-light-main-color-1 hover:cursor-pointer"
                                 mod={mod}
-                                installedVersion={installedModVersion(category, mod)}
+                                installedVersion={installedModVersion(mod)?.modVersion}
+                                isOutdated={isVersionOutdated(installedModVersion(mod), mod.version)}
                                 isDependency={isDependency(mod)}
                                 isSelected={isSelected(mod)}
                                 onChange={val => onModChange(val, mod)}

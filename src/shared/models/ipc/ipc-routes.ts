@@ -19,7 +19,7 @@ import { AppWindow } from "../window-manager/app-window.model";
 import { LocalBPList, LocalBPListsDetails } from "../playlists/local-playlist.models";
 import { StaticConfigGetIpcRequestResponse, StaticConfigKeys, StaticConfigSetIpcRequest } from "main/services/static-configuration.service";
 import { BbmFullMod, BbmModVersion, ExternalMod } from "../mods/mod.interface";
-import { OwnCatalogueResult } from "../mods/own-catalogue.model";
+import { OwnCatalogueNotice } from "../mods/own-catalogue.model";
 import { OculusDownloadInfo } from "main/services/bs-version-download/bs-oculus-downloader.service";
 import { UpdateInfo } from "electron-updater";
 import { VrRuntime } from "shared/models/vr-runtime.model";
@@ -87,7 +87,7 @@ export interface IpcChannelMapping {
     /* ** bs-mods-ipcs ** */
     "bs-mods.get-available-mods": { request: BSVersion, response: BbmFullMod[] };
     "bs-mods.get-installed-mods": { request: BSVersion, response: BbmModVersion[] };
-    "bs-mods.get-own-catalogue-mods": { request: BSVersion, response: OwnCatalogueResult };
+    "bs-mods.get-own-catalogue-notice": { request: BSVersion, response: OwnCatalogueNotice };
     "bs-mods.import-mods": { request: { paths: string[]; version: BSVersion; }, response: Progression<ExternalMod> };
     "bs-mods.install-mods": { request: { mods: BbmFullMod[]; version: BSVersion }, response: Progression };
     "bs-mods.uninstall-mods": { request: { mods: BbmFullMod[]; version: BSVersion }, response: Progression };

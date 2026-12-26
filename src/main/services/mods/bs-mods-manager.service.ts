@@ -23,11 +23,19 @@ import { SteamService } from "../steam.service";
 import { planPrefixCommand, PrefixCommandPlan } from "../bs-launcher/launch-plan";
 import { ModsGridStatus } from "shared/models/mods/mod-ipc.model";
 import { getModsState } from "shared/helpers/mods-plan.helpers";
+import { fetchAhead } from "shared/helpers/fetch-ahead.helpers";
+import { OwnCatalogueService } from "./own-catalogue.service";
+import { isNewestIpaBackupOutdated, setAsideIpaBackups } from "./ipa-backups.helpers";
+
+const PARALLEL_DOWNLOADS = 4;
+
+const isBSIPA = (mod: BbmFullMod): boolean => mod.mod.name.toLowerCase() === "bsipa";
 
 export class BsModsManagerService {
     private static instance: BsModsManagerService;
 
     private readonly beatModsApi: BeatModsApiService;
+    private readonly ownCatalogue: OwnCatalogueService;
     private readonly bsLocalService: BSLocalVersionService;
     private readonly linuxService: LinuxService;
     private readonly requestService: RequestService;
@@ -41,12 +49,18 @@ export class BsModsManagerService {
 
     private constructor() {
         this.beatModsApi = BeatModsApiService.getInstance();
+        this.ownCatalogue = OwnCatalogueService.getInstance();
         this.bsLocalService = BSLocalVersionService.getInstance();
         this.linuxService = LinuxService.getInstance();
         this.requestService = RequestService.getInstance();
     }
 
     private async getModFromHash(hash: string): Promise<BbmModVersion | undefined> {
+        const own = await this.ownCatalogue.findByMd5(hash);
+        if (own) {
+            return own;
+        }
+
         const mod: BbmModVersion | undefined = await this.beatModsApi.getModByHash(hash)
             .catch((error): undefined => {
                 log.warn("Could not get mod with hash", hash, "cause", error?.message);
@@ -242,65 +256,64 @@ export class BsModsManagerService {
         return `/cdn/mod/${modVersion.zipHash}.zip`
     }
 
-    private async installMod(mod: BbmFullMod, version: BSVersion): Promise<boolean> {
-        log.info("INSTALL MOD", mod.mod.name, "for version", getVersionName(version));
-
-        const isBSIPA = mod.mod.name.toLowerCase() === "bsipa";
-
-        if (isBSIPA) {
-            await this.clearIpaFolder(version).catch(e => log.error("Error while clearing IPA folder", e));
+    /** Downloads a mod and compares it with the expected hashes. Fails with the reason if anything is wrong. */
+    private async fetchMod({ mod, version }: BbmFullMod): Promise<BsmZipExtractor> {
+        if (version.own) {
+            return this.ownCatalogue.openArchive(version.id);
         }
 
-        const downloadUrl = this.getModDownload(mod.version);
-
-        log.info("Start download mod zip", mod.mod.name, downloadUrl);
+        const downloadUrl = this.getModDownload(version);
+        log.info("Start download mod zip", mod.name, downloadUrl);
         const zip = await this.downloadZip(downloadUrl);
-        log.info("Mod zip download end", mod.mod.name, downloadUrl);
-
         if (!zip) {
-            return false;
+            throw new Error("Download failed");
         }
 
-        let hashCount = 0;
+        const missing = new Set(version.contentHashes.map(content => content.hash));
         for await (const entry of zip.entries()) {
-            const buffer = await entry.read();
-            const md5Hash = crypto.createHash("md5")
-                .update(buffer)
-                .digest("hex");
-            hashCount += +mod.version.contentHashes.some(content => content.hash === md5Hash);
+            if (!missing.size) {
+                break;
+            }
+            missing.delete(crypto.createHash("md5").update(await entry.read()).digest("hex"));
         }
 
-        if (hashCount !== mod.version.contentHashes.length) {
-            return false;
+        if (missing.size) {
+            zip.close();
+            throw new Error("The downloaded files are not the expected ones");
         }
+
+        log.info("Mod zip downloaded and checked", mod.name);
+        return zip;
+    }
+
+    private async installMod(mod: BbmFullMod, zip: BsmZipExtractor, version: BSVersion): Promise<void> {
+        log.info("INSTALL MOD", mod.mod.name, mod.version.modVersion, "for version", getVersionName(version));
 
         const versionPath = await this.bsLocalService.getVersionPath(version);
-        const destDir = isBSIPA ? versionPath : path.join(versionPath, ModsInstallFolder.PENDING);
+        const destDir = path.join(versionPath, ModsInstallFolder.PENDING);
 
-        log.info("Start extracting mod zip", mod.mod.name, "to", destDir);
-        const extracted = await zip.extract(destDir)
-            .then(() => true)
-            .catch(e => {
-                log.error("Error while extracting mod zip", e);
-                return false;
-            })
-            .finally(() => {
-                zip.close();
-            });
+        await zip.extract(destDir);
+        log.info("Mod zip extracted", mod.mod.name, "to", destDir);
+    }
 
-        log.info("Mod zip extraction end", mod.mod.name, "to", destDir, "success:", extracted);
+    private async installBSIPA(zip: BsmZipExtractor, version: BSVersion): Promise<boolean> {
+        const versionPath = await this.bsLocalService.getVersionPath(version);
+
+        await this.clearIpaFolder(version).catch(e => log.error("Error while clearing IPA folder", e));
+        await zip.extract(versionPath);
 
         // Executing IPA.exe when BSIPA is already installed could potentially corrupt the game.
-        const shouldRunIPA = isBSIPA && !pathExistsSync(path.join(versionPath, "winhttp.dll"));
-        const res = shouldRunIPA
-            ? extracted &&
-              (await this.executeIPA(version, ["-n"]).catch(e => {
-                  log.error(e);
-                  return false;
-              }))
-            : extracted;
+        if (pathExistsSync(path.join(versionPath, "winhttp.dll"))) {
+            return true;
+        }
 
-        return res;
+        // Not optional: if this fails, IPA.exe must not run
+        const movedTo = await setAsideIpaBackups(versionPath);
+        if (movedTo) {
+            log.info("Moved backups of an earlier BSIPA installation to", movedTo);
+        }
+
+        return this.executeIPA(version, ["-n"]);
     }
 
     private async clearIpaFolder(version: BSVersion): Promise<void> {
@@ -346,6 +359,10 @@ export class BsModsManagerService {
             return;
         }
 
+        if (await isNewestIpaBackupOutdated(verionPath)) {
+            throw new Error("The game was updated after BSIPA was installed, so removing BSIPA would restore files of the older game version. Verify the game files in Steam instead, that also removes BSIPA.");
+        }
+
         await this.executeIPA(version, ["--revert", "-n"]);
 
         const promises = mod.version.contentHashes.map(content => {
@@ -359,7 +376,7 @@ export class BsModsManagerService {
     }
 
     private async uninstallMod(mod: BbmFullMod, version: BSVersion): Promise<void> {
-        if (mod.mod.name.toLowerCase() === "bsipa") {
+        if (isBSIPA(mod)) {
             return this.uninstallBSIPA(mod, version);
         }
 
@@ -385,9 +402,11 @@ export class BsModsManagerService {
     }
 
     public async getAvailableMods(version: BSVersion): Promise<BbmFullMod[]> {
-        return this.beatModsApi.getVersionMods(version).catch(() => {
+        const beatMods = await this.beatModsApi.getVersionMods(version).catch(error => {
+            log.error("Could not get the mods from BeatMods", error?.message);
             return [] as BbmFullMod[];
         });
+        return this.ownCatalogue.merge(beatMods, version);
     }
 
     public async getInstalledMods(version: BSVersion): Promise<BbmModVersion[]> {
@@ -545,12 +564,15 @@ export class BsModsManagerService {
 
                 obs.next(progress);
 
-                const bsipa = popElement(mod => mod.mod.name.toLowerCase() === "bsipa", mods);
+                const bsipa = popElement(isBSIPA, mods);
 
                 if (bsipa) {
-                    const bsipaInstalled = await this.installMod(bsipa, version).catch(err => {
-                        log.error("Error while installing BSIPA", err);
-                    });
+                    const bsipaInstalled = await this.fetchMod(bsipa)
+                        .then(zip => this.installBSIPA(zip, version).finally(() => zip.close()))
+                        .catch(err => {
+                            log.error("Error while installing BSIPA", err);
+                            return false;
+                        });
 
                     if (!bsipaInstalled) {
                         throw CustomError.throw(new Error("BSIPA failed to install"), "cannot-install-bsipa");
@@ -560,10 +582,25 @@ export class BsModsManagerService {
                     obs.next(progress);
                 }
 
-                for (const mod of mods) {
-                    await this.installMod(mod, version);
+                const failed: string[] = [];
+                const downloads = fetchAhead(mods, PARALLEL_DOWNLOADS, mod => this.fetchMod(mod));
+
+                for await (const { item: mod, result: zip, error: fetchError } of downloads) {
+                    const { error } = fetchError
+                        ? { error: fetchError }
+                        : await tryit(() => this.installMod(mod, zip, version).finally(() => zip.close()));
+
+                    if (error) {
+                        log.error("Could not install", mod.mod.name, error);
+                        failed.push(`${mod.mod.name}: ${error.message}`);
+                    }
                     progress.current++;
                     obs.next(progress);
+                }
+
+                if (failed.length) {
+                    // Without a code, the interface shows the message itself
+                    throw new Error(`Not installed: ${failed.join("; ")}`);
                 }
             })()
             .catch(err => obs.error(err))

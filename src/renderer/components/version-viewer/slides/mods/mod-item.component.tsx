@@ -5,7 +5,7 @@ import { CSSProperties, MouseEvent, useMemo } from "react";
 import { useThemeColor } from "renderer/hooks/use-theme-color.hook";
 import { useOnUpdate } from "renderer/hooks/use-on-update.hook";
 import striptags from "striptags";
-import { isModOutdated } from "shared/helpers/mods-plan.helpers";
+import { OwnModBadge } from "./own-catalogue-section.component";
 import Tippy from "@tippyjs/react";
 import { useTranslationV2 } from "renderer/hooks/use-translation.hook";
 
@@ -13,6 +13,7 @@ type Props = {
     className?: string;
     mod: BbmFullMod;
     installedVersion: string;
+    isOutdated?: boolean;
     isDependency?: boolean;
     isSelected?: boolean;
     onChange?: (val: boolean) => void;
@@ -84,7 +85,7 @@ function FileSizeText({ fileSize, wantInfoStyle }: Readonly<FileSizeProps>) {
     );
 }
 
-export function ModItem({ className, mod, installedVersion, isDependency, isSelected, onChange, wantInfo, onWantInfo, disabled, onUninstall }: Props) {
+export function ModItem({ className, mod, installedVersion, isOutdated, isDependency, isSelected, onChange, wantInfo, onWantInfo, disabled, onUninstall }: Props) {
 
     const themeColor = useThemeColor("second-color");
 
@@ -95,7 +96,6 @@ export function ModItem({ className, mod, installedVersion, isDependency, isSele
     }, [isChecked]);
 
     const wantInfoStyle: CSSProperties = wantInfo ? { borderColor: themeColor } : { borderColor: "transparent" };
-    const isOutDated = isModOutdated(installedVersion, mod.version.modVersion);
 
     const handleWantInfo = (e: MouseEvent) => {
         e.preventDefault();
@@ -109,8 +109,9 @@ export function ModItem({ className, mod, installedVersion, isDependency, isSele
             </div>
             <span className="bg-inherit py-2 pl-3 font-bold text-sm whitespace-nowrap border-t-2 border-b-2 blur-none group-hover:brightness-90 flex items-center" style={wantInfoStyle}>
                 {mod.mod.name}
+                {mod.version.own && <OwnModBadge own={mod.version.own} />}
             </span>
-            <span className={`min-w-0 text-center bg-inherit py-2 px-1 text-sm border-t-2 border-b-2 group-hover:brightness-90 ${installedVersion && isOutDated && "text-red-400 line-through"} ${installedVersion && !isOutDated && "text-green-400"}`} style={wantInfoStyle}>
+            <span className={`min-w-0 text-center bg-inherit py-2 px-1 text-sm border-t-2 border-b-2 group-hover:brightness-90 ${installedVersion && isOutdated && "text-red-400 line-through"} ${installedVersion && !isOutdated && "text-green-400"}`} style={wantInfoStyle}>
                 {installedVersion || "-"}
             </span>
             <span className="min-w-0 text-center bg-inherit py-2 px-1 text-sm border-t-2 border-b-2 group-hover:brightness-90" style={wantInfoStyle}>

@@ -1,3 +1,5 @@
+import type { OwnModInfo } from "./own-catalogue.model";
+
 // Any mods that are not supported in beatmods
 export interface ExternalMod {
     name: string;
@@ -40,6 +42,8 @@ export interface BbmModVersion {
     contentHashes: BbmContentHash[];
     supportedGameVersions: BbmGameVersion[];
     downloadCount: number;
+    /** Only set for builds from our own catalogue */
+    own?: OwnModInfo;
     lastApprovedById?: number;
     lastUpdatedById?: number;
     fileSize?: number;

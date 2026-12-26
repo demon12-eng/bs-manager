@@ -1,6 +1,8 @@
 // Format of our own catalogue file. docs/OWN-PLAN.md, section 4, describes all fields.
 // Only the fields that are read today are listed here.
 
+import type { BbmCategories, BbmFullMod } from "./mod.interface";
+
 export const OWN_CATALOGUE_SCHEMA = 1;
 
 export const OWN_MOD_STATUSES = ["testing", "offered", "blocked"] as const;
@@ -17,10 +19,17 @@ export interface OwnCatalogue {
 }
 
 export interface OwnCatalogueMod {
+    /** BSIPA mod ID, never changes */
     id: string;
     name: string;
     summary?: string;
     license: string;
+    authors?: string[];
+    category?: BbmCategories;
+    /** The BeatMods entry that ours stands in for */
+    beatModsId?: number;
+    /** Use ours even if BeatMods has a higher version, because ours does something the official one does not */
+    pinned?: boolean;
     versions: OwnCatalogueModVersion[];
 }
 
@@ -30,9 +39,34 @@ export interface OwnCatalogueModVersion {
     revision: number;
     gameVersions: string[];
     platforms: OwnPlatform[];
+    dependencies: OwnDependency[];
     status: OwnModStatus;
+    /** Why it is blocked, or anything else worth knowing before installing it */
+    notes?: string;
     source: { repository: string; commit: string };
+    file: OwnFile;
+    /** Every file in the zip. Any other file is an error. */
+    contents: OwnContent[];
     checks: OwnCatalogueCheck[];
+}
+
+export interface OwnDependency {
+    id: string;
+    beatModsId?: number;
+}
+
+export interface OwnFile {
+    /** File name of the zip, in the same folder as the catalogue */
+    name: string;
+    size: number;
+    sha256: string;
+}
+
+export interface OwnContent {
+    path: string;
+    sha256: string;
+    /** Only to recognise installed files the same way as those from BeatMods */
+    md5: string;
 }
 
 export interface OwnCatalogueCheck {
@@ -41,22 +75,30 @@ export interface OwnCatalogueCheck {
     gameTest: OwnCheckResult;
 }
 
-/** One catalogue mod, reduced to the best version for one game version */
-export interface OwnModForGame {
+/** What the interface needs to know about a mod of ours. Never used to decide what is written to the disk. */
+export interface OwnModInfo {
     id: string;
-    name: string;
-    summary: string;
-    license: string;
-    version: string;
     revision: number;
     status: OwnModStatus;
-    source: OwnCatalogueModVersion["source"];
+    license: string;
+    notes?: string;
+    commit: string;
     compatCheck: OwnCheckResult;
     gameTest: OwnCheckResult;
+    /** Dependencies that neither our catalogue nor BeatMods has for this game version */
+    missingDependencies: string[];
 }
 
-export interface OwnCatalogueResult {
-    mods: OwnModForGame[];
-    /** Why the file could not be used. Not set if there is no catalogue file. */
+/** One mod of ours, reduced to the best version for one game version */
+export interface OwnCandidate {
+    mod: OwnCatalogueMod;
+    version: OwnCatalogueModVersion;
+    full: BbmFullMod;
+}
+
+export interface OwnCatalogueNotice {
+    /** Mods that we have, but must not be used with this game version */
+    blocked: { name: string; version: string; notes: string }[];
+    /** Why the catalogue could not be used. Not set if there is none. */
     error?: string;
 }

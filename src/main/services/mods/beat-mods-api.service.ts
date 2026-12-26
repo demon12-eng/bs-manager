@@ -14,6 +14,8 @@ export class BeatModsApiService {
 
     private readonly versionModsCache = new Map<string, BbmFullMod[]>();
     private readonly modsHashCache = new Map<string, BbmModVersion>();
+    /** Files that BeatMods does not know. Asking again for each of them made every refresh of the list slow. */
+    private readonly unknownHashes = new Set<string>();
 
     public static getInstance(): BeatModsApiService {
         if (!BeatModsApiService.instance) {
@@ -75,11 +77,19 @@ export class BeatModsApiService {
             return Promise.resolve(this.modsHashCache.get(hash));
         }
 
+        if (this.unknownHashes.has(hash)) {
+            return undefined;
+        }
+
         return this.requestService.getJSON<{ modVersions: BbmModVersion[] }>(
             `${this.MODS_REPO_API_URL}/hashlookup?hash=${hash}`
         ).then(({ data }) => {
             this.updateModsHashCache(data?.modVersions ?? []);
-            return data?.modVersions?.at(0);
+            const mod = data?.modVersions?.at(0);
+            if (!mod) {
+                this.unknownHashes.add(hash);
+            }
+            return mod;
         });
     }
 }
