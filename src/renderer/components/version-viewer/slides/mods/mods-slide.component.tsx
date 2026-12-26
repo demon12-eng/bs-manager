@@ -3,6 +3,7 @@ import { BsModsManagerService } from "renderer/services/bs-mods-manager.service"
 import { BSVersion } from "shared/bs-version.interface";
 import { BbmCategories, BbmFullMod } from "shared/models/mods/mod.interface";
 import { ModsGrid } from "./mods-grid.component";
+import { OwnCatalogueSection } from "./own-catalogue-section.component";
 import { ConfigurationService } from "renderer/services/configuration.service";
 import { BsmButton } from "renderer/components/shared/bsm-button.component";
 import BeatWaitingImg from "../../../../../../assets/images/apngs/beat-waiting.png";
@@ -329,7 +330,10 @@ export const ModsSlide = forwardRef<ModsSlideRef, Props>(({ version, isActive, o
                     properties: ["openFile", "multiSelections"],
                 }}}
             >
-                <div className="relative flex flex-col grow-0 bg-light-main-color-2 dark:bg-main-color-2 size-full rounded-md shadow-black shadow-center overflow-hidden">{renderContent()}</div>
+                <div className="relative flex flex-col grow-0 bg-light-main-color-2 dark:bg-main-color-2 size-full rounded-md shadow-black shadow-center overflow-hidden">
+                    {renderContent()}
+                    <OwnCatalogueSection version={version} isActive={isActive} />
+                </div>
             </Dropzone>
         </div>
     );

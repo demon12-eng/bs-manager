@@ -7,6 +7,7 @@ import { NotificationService } from "./notification.service";
 import { Progression } from "main/helpers/fs.helpers";
 import { ProgressionInterface } from "shared/models/progress-bar";
 import { BbmFullMod, BbmModVersion } from "shared/models/mods/mod.interface";
+import { OwnCatalogueResult } from "shared/models/mods/own-catalogue.model";
 import { EMPTY_MODS_STATE, getModsState, ModsState } from "shared/helpers/mods-plan.helpers";
 import { logRenderError } from "renderer";
 import { ModsGridStatus } from "shared/models/mods/mod-ipc.model";
@@ -44,6 +45,10 @@ export class BsModsManagerService {
 
     public getInstalledMods(version: BSVersion): Observable<BbmModVersion[]> {
         return this.ipcService.sendV2("bs-mods.get-installed-mods", version);
+    }
+
+    public getOwnCatalogueMods(version: BSVersion): Observable<OwnCatalogueResult> {
+        return this.ipcService.sendV2("bs-mods.get-own-catalogue-mods", version);
     }
 
     public installMods(mods: BbmFullMod[], version: BSVersion): Observable<Progression> {

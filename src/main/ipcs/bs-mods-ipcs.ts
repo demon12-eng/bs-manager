@@ -2,6 +2,7 @@ import { BsModsManagerService } from "../services/mods/bs-mods-manager.service";
 import { IpcService } from "../services/ipc.service";
 import { from } from "rxjs";
 import { BeatModsApiService } from "main/services/mods/beat-mods-api.service";
+import { OwnCatalogueService } from "main/services/mods/own-catalogue.service";
 
 const ipc = IpcService.getInstance();
 
@@ -13,6 +14,10 @@ ipc.on("bs-mods.get-available-mods", (args, reply) => {
 ipc.on("bs-mods.get-installed-mods", (args, reply) => {
     const modsManager = BsModsManagerService.getInstance();
     reply(from(modsManager.getInstalledMods(args)));
+});
+
+ipc.on("bs-mods.get-own-catalogue-mods", (args, reply) => {
+    reply(from(OwnCatalogueService.getInstance().getMods(args)));
 });
 
 ipc.on("bs-mods.import-mods", (args, reply) => {
