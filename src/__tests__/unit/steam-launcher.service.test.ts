@@ -488,7 +488,7 @@ describe("SteamLauncherService elevated lifecycle", () => {
             expect.any(Array),
             expect.objectContaining({
                 cwd: BS_FOLDER,
-                detached: true,
+                detached: false,
                 shell: false,
                 stdio: ["ignore", "pipe", "ignore"],
                 windowsHide: true,
@@ -502,6 +502,27 @@ describe("SteamLauncherService elevated lifecycle", () => {
         expect(script).not.toContain(BS_EXE);
         expect(script).not.toContain("C:\\assets\\scripts\\start_beat_saber_admin.exe");
     });
+
+    (process.platform === "win32" ? it : it.skip)("starts PowerShell in a way that really runs the script", async () => {
+        const { service, ports, elevation } = buildLauncher();
+        const { done } = launch(service, adminLaunch());
+        await flush();
+        const [command, args, options] = (ports.spawnElevation as jest.Mock).mock.calls[0];
+        elevation.emit("exit", 1223);
+        elevation.emit("close", 1223);
+        await done.catch(() => {});
+
+        jest.useRealTimers();
+        // Everything the launcher uses, except the elevation itself, which would ask the user
+        const script = Buffer.from("[Console]::Out.WriteLine('it ran')", "utf16le").toString("base64");
+        const child = jest.requireActual<typeof import("node:child_process")>("node:child_process").spawn(
+            command, [...args.slice(0, 3), script], { ...options, cwd: process.cwd(), env: process.env }
+        );
+        let output = "";
+        child.stdout!.on("data", chunk => { output += chunk.toString(); });
+        await new Promise((resolve, reject) => { child.once("error", reject).once("close", resolve); });
+        expect(output.trim()).toBe("it ran");
+    }, 30_000);
 
     it("reports UAC cancellation before the elevated helper starts", async () => {
         const { service, elevation } = buildLauncher();

@@ -248,7 +248,9 @@ export class SteamLauncherService implements StoreLauncherInterface{
                     buildWindowsPowerShellArgs(elevationScript),
                     {
                         ...options,
-                        detached: true,
+                        // Detached, PowerShell gets no console and exits with code 0 without running the script.
+                        // Windows starts the elevated helper on its own, so it outlives this PowerShell anyway.
+                        detached: false,
                         shell: false,
                         stdio: ["ignore", "pipe", "ignore"],
                         windowsHide: true,
