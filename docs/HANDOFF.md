@@ -26,7 +26,11 @@ Tried in the built app with a made-up 1.47.0 folder that had an outdated backup:
 
 Installed on the main PC on 2026-12-25 next to BS Manager, with a separate full copy of 1.47.0 as its instance. It starts there and finds the copy.
 
-**Not tested:** starting the game from it, installing mods in a real folder, downloading a game, the installer, Linux.
+The owner played from it for two hours on 2026-12-28, with SaberDock itself started as administrator.
+
+**Fixed on 2026-12-28, still to be confirmed on the main PC:** launching the game as administrator from a normally started SaberDock (needed when Steam runs as administrator). PowerShell was started with `detached: true`, so it had no console and exited with code 0 without running the script. The bug is in upstream too (checked on 2026-12-28) and worth reporting there. A unit test now starts the real PowerShell. The Windows prompt itself cannot be tested automatically.
+
+**Not tested:** installing mods in a real folder, downloading a game, the installer, Linux.
 
 | Branch or remote | Purpose |
 |---|---|
@@ -62,7 +66,7 @@ pnpm run test --maxWorkers=2
 pnpm run lint
 ```
 
-Results on 2026-12-25: 51 test suites, 506 tests passed, 6 skipped, lint without errors.
+Results on 2026-12-25: 51 test suites, 507 tests passed, 6 skipped, lint without errors.
 
 - With little free memory, set `NODE_OPTIONS=--max-old-space-size=2048` and add `--child-concurrency=1` to the install.
 - `pnpm exec tsc --noEmit --pretty false` reports errors in upstream's own code, 17 of them in `src`. Upstream does not run it, so only watch for new ones.
