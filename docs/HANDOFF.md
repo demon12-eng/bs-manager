@@ -10,6 +10,8 @@ Related: the `cameraman` repository, expected in the folder next to this one. It
 
 ## Status (2026-12-25)
 
+The README lists what is different from BS Manager. Update that table when something changes here, or when upstream fixes one of the points.
+
 Working name: **SaberDock**. Name, app ID, link handler and repository address are in one file, `src/shared/app-identity.json`. The page titles in `src/renderer/*.html` and the Linux folder in `electron-builder.config.js` repeat the name.
 
 Base: upstream `6e20b30cb92fb0a80b6144b44bb934bf65e4556e`, 31 commits after v1.6.0.

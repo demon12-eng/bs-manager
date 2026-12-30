@@ -3,11 +3,42 @@
 An **unofficial fork of [BS Manager](https://github.com/Zagrios/bs-manager)** for Beat Saber that can install its own checked builds of mods, next to those from BeatMods. It is made so that a game update does not leave you waiting for every single mod.
 
 - Not made, supported or endorsed by the BS Manager team. Please do not report problems with this fork to them.
-- Early version: there is no download yet, and it has not been tested on a real game folder.
+- Early version: there is no download yet. So far one person has used it, to play from a separate copy of 1.47.0.
 - How it works, how to build it and what is missing: [docs/HANDOFF.md](docs/HANDOFF.md).
 - Licence: GPL-3.0, like the original. All credit for the app itself goes to [Zagrios and the contributors](https://github.com/Zagrios/bs-manager/graphs/contributors).
 
-The original README follows.
+## What is different from BS Manager
+
+SaberDock is based on BS Manager 1.6.0 plus the 31 commits made after it, up to [`6e20b30`](https://github.com/Zagrios/bs-manager/commit/6e20b30cb92fb0a80b6144b44bb934bf65e4556e) of 10 December 2026. Everything not listed here is meant to work as in the original: game versions, maps, playlists, models and launch options.
+
+| | BS Manager | SaberDock |
+|---|---|---|
+| **Where mods come from** | BeatMods | BeatMods and a catalogue of our own builds, for mods that have no working official build for a new game version. Ours are marked "Ours" or "Ours, untested". |
+| **Which build you get** | The one on BeatMods | Ours, unless BeatMods has a newer version. A few mods always use ours. |
+| **Compatibility** | Relies on BeatMods | Our own builds are also compared with the files of the game version. A build that does not fit is not offered. |
+| **When BeatMods is down** | No mods can be installed | Our own mods can still be installed, if the other mods they need are already there |
+| **Installing BSIPA after a game update** | An outdated BSIPA backup in the game folder can overwrite current game files, and the game then crashes at the start | Outdated backups are moved aside first. Removing BSIPA is refused if it would bring back old game files. |
+| **When a mod fails to install** | Skipped without a message | The mods that failed are named, with the reason |
+| **Mod downloads** | One at a time | Up to four at a time |
+| **Memory on the start page** | About 650 MB | About 385 MB, because the song database stays packed (measured on one PC) |
+| **Starting the game as administrator** (needed if Steam runs as administrator) | The Windows prompt may not appear, and the game does not start | Fixed, but not yet confirmed with the real Windows prompt |
+| **Finding playlist songs by their BeatSaver key** | Does not find them | Fixed |
+| **App updates** | Updates itself | Never updates itself |
+| **Signature** | Signed | Not signed, so Windows may show a warning |
+| **`.bplist` files** | Opens them | Leaves them to BS Manager |
+
+SaberDock has its own name, icon, settings and install folder, so both apps can be installed side by side.
+
+**Good to know**
+
+- The files of our own mods are not in this repository, only [the list of them](catalogue/mods-1.47.0.json). If you build SaberDock yourself without them, it offers the mods from BeatMods only.
+- There are own builds for Beat Saber 1.47.0 only.
+- Not tested yet: installing mods into a real game folder, downloading a game version, the installer, and Linux.
+- The comparison is with the original as of 30 December 2026. It may have changed since.
+
+## The original README
+
+Everything below is from BS Manager. Its download links lead to BS Manager, not to SaberDock.
 
 ---
 
