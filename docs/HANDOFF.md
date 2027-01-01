@@ -8,7 +8,7 @@ Our own Beat Saber mod manager, based on BS Manager. It installs our own builds 
 
 Related: the `cameraman` repository, expected in the folder next to this one. It holds our Camera2 fork, `tools/CompatCheck`, `tools/get-mods.ps1` and, not in git, the mods we built ourselves in `dist/source-mods`.
 
-## Status (2026-12-25)
+## Status (2027-01-01)
 
 The README lists what is different from BS Manager. Update that table when something changes here, or when upstream fixes one of the points.
 
@@ -32,7 +32,9 @@ The owner played from it for two hours on 2026-12-28, with SaberDock itself star
 
 **Fixed on 2026-12-28, still to be confirmed on the main PC:** launching the game as administrator from a normally started SaberDock (needed when Steam runs as administrator). PowerShell was started with `detached: true`, so it had no console and exited with code 0 without running the script. The bug is in upstream too (checked on 2026-12-28) and worth reporting there. A unit test now starts the real PowerShell. The Windows prompt itself cannot be tested automatically.
 
-**Not tested:** installing mods in a real folder, downloading a game, the installer, Linux.
+**Released on 2027-01-01: 0.1.0**, a test version, [saberdock-v0.1.0](https://github.com/demon12-eng/bs-manager/releases/tag/saberdock-v0.1.0). The installer was tried on the laptop: install, start, all 22 public mods and what they need into a made-up 1.47.0 folder (36 mods, no failure), uninstall. The uninstaller leaves the `saberdock://` link handler in the registry and the settings in `%APPDATA%\saberdock`. The main PC still has the earlier build with all 26 mods.
+
+**Not tested:** installing mods in a real folder, downloading a game, Linux.
 
 | Branch or remote | Purpose |
 |---|---|
@@ -114,7 +116,8 @@ Read before running, nothing suspicious found. `preinstall` checks for pnpm. `po
 
 1. Is the name SaberDock fine?
 2. BeatLeader and AccSaber are not in the public version. Ask their teams whether scores from our builds are accepted. Reactive has the MIT licence, but Yoga has no licence file for the build we use.
-3. Is Linux and Oculus support needed? Keeping it costs little now.
+3. GitHub Issues are off for the fork, so the buttons for reporting problems in the app lead nowhere. Turn them on?
+4. Is Linux and Oculus support needed? Keeping it costs little now.
 
 ## Pitfalls
 
