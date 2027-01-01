@@ -128,6 +128,22 @@
             }
         },
         {
+            "folder": "dist/source-mods/Vivify",
+            "notes": "Experimental: effects of maps made for older game versions can look wrong",
+            "license": "MIT",
+            "category": "gameplay",
+            "authors": [
+                "Aeroluna",
+                "StevenTheDemon"
+            ],
+            "beatModsId": 378,
+            "source": {
+                "repository": "https://github.com/StevenTheDemon/Vivify",
+                "commit": "e808fab0e39b5ce298d4d511fc6045c2ba0fb4d4",
+                "changes": "patches/Vivify.patch"
+            }
+        },
+        {
             "folder": "dist/source-mods/JDFixer",
             "license": "AGPL-3.0",
             "category": "gameplay",

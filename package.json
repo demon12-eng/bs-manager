@@ -3,7 +3,7 @@
     "desktopName": "saberdock",
     "description": "Manage maps, mods and more for Beat Saber",
     "main": "./release/app/dist/main/main.js",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "packageManager": "pnpm@10.34.4",
     "devEngines": {
         "packageManager": {

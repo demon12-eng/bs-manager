@@ -16,11 +16,15 @@ SaberDock is based on BS Manager 1.6.0 plus the 31 commits made after it, up to 
 | **Where mods come from** | BeatMods | BeatMods and a catalogue of our own builds, for mods that have no working official build for a new game version. Ours are marked "Ours" or "Ours, untested". |
 | **Which build you get** | The one on BeatMods | Ours, unless BeatMods has a newer version. A few mods always use ours. |
 | **Compatibility** | Relies on BeatMods | Our own builds are also compared with the files of the game version. A build that does not fit is not offered. |
+| **Mods that do not work** | Not explained | Our mods that are known not to fit a game version are listed below the mods, with the reason |
+| **Your own set of mods** | Not possible | A catalogue in the folder `OwnMods` of the install folder is used instead of the included one |
 | **When BeatMods is down** | No mods can be installed | Our own mods can still be installed, if the other mods they need are already there |
 | **Installing BSIPA after a game update** | An outdated BSIPA backup in the game folder can overwrite current game files, and the game then crashes at the start | Outdated backups are moved aside first. Removing BSIPA is refused if it would bring back old game files. |
 | **When a mod fails to install** | Skipped without a message | The mods that failed are named, with the reason |
 | **Mod downloads** | One at a time | Up to four at a time |
+| **Refreshing the list of mods** | Asks BeatMods about every unknown file each time | Asks once about each unknown file |
 | **Memory on the start page** | About 650 MB | About 385 MB, because the song database stays packed (measured on one PC) |
+| **Loading the song database** | About 3.3 seconds | About 0.25 seconds (measured on one PC) |
 | **Starting the game as administrator** (needed if Steam runs as administrator) | The Windows prompt may not appear, and the game does not start | Fixed, but not yet confirmed with the real Windows prompt |
 | **Finding playlist songs by their BeatSaver key** | Does not find them | Fixed |
 | **App updates** | Updates itself | Never updates itself |
@@ -31,11 +35,13 @@ SaberDock has its own name, icon, settings and install folder, so both apps can 
 
 **Good to know**
 
-- The download includes 22 of our own mods, with their licences and sources in `resources\assets\own-mods\LICENSES.txt`. Our builds of BeatLeader and AccSaber, and two libraries for BeatLeader, are left out, mainly because it is not known whether the servers accept scores from them.
+- The download includes 23 of our own mods, among them Camera2, Chroma, Noodle Extensions, Vivify, JDFixer, BetterSongSearch and PlaylistManager, with their licences and sources in `resources\assets\own-mods\LICENSES.txt`. Our builds of BeatLeader and AccSaber, and two libraries for BeatLeader, are left out, mainly because it is not known whether the servers accept scores from them.
 - The files of our own mods are not in this repository, only [the list of them](catalogue/mods-1.47.0.json). If you build SaberDock yourself without them, it offers the mods from BeatMods only.
 - There are own builds for Beat Saber 1.47.0 only.
+- **Vivify is experimental.** It is based on [StevenTheDemon's version](https://github.com/StevenTheDemon/Vivify) for the new graphics of the game, with [changes of ours](https://github.com/demon12-eng/CS_BeatSaber_Camera2/blob/main/patches/Vivify.patch), and has not been tried in the game yet. Most maps were made for older game versions, so some effects can look wrong.
+- The texts that SaberDock adds are in English only.
 - Not tested yet: installing mods into a real game folder, downloading a game version, and Linux.
-- The comparison is with the original as of 30 December 2026. It may have changed since.
+- The comparison is with the original as of 1 January 2027. It may have changed since.
 
 ## The original README
 

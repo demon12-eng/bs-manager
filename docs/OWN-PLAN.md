@@ -260,7 +260,7 @@ Bold ones are used in the current 1.47.0 setup. The build report in the camerama
 ### Other limits
 
 - Every game version needs new work. BSIPA 5 will rename its namespaces, so all version 4 mods must be rebuilt then. The game update announced for spring 2027 brings a new menu system (both from the cameraman research notes).
-- Vivify does not work on 1.47.0 and needs a rewrite of its rendering part.
+- Vivify: since 2027-01-01 there is an experimental build, based on StevenTheDemon's version for the new renderer.
 - Our installer would be unsigned, so Windows shows a warning. A signing certificate costs money. The price was not checked.
 - The three `.exe` files in `assets/scripts` are prebuilt by upstream and unsigned. `bs-downloader.exe` handles the Steam login. Its source is in the repository and both always changed in the same commit, but nobody here has verified that they match. Build them ourselves before sharing anything.
 

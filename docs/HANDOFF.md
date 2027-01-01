@@ -32,7 +32,11 @@ The owner played from it for two hours on 2026-12-28, with SaberDock itself star
 
 **Fixed on 2026-12-28, still to be confirmed on the main PC:** launching the game as administrator from a normally started SaberDock (needed when Steam runs as administrator). PowerShell was started with `detached: true`, so it had no console and exited with code 0 without running the script. The bug is in upstream too (checked on 2026-12-28) and worth reporting there. A unit test now starts the real PowerShell. The Windows prompt itself cannot be tested automatically.
 
-**Released on 2027-01-01: 0.1.0**, a test version, [saberdock-v0.1.0](https://github.com/demon12-eng/bs-manager/releases/tag/saberdock-v0.1.0). The installer was tried on the laptop: install, start, all 22 public mods and what they need into a made-up 1.47.0 folder (36 mods, no failure), uninstall. The uninstaller leaves the `saberdock://` link handler in the registry and the settings in `%APPDATA%\saberdock`. The main PC still has the earlier build with all 26 mods.
+**Released on 2027-01-01: 0.1.0**, a test version, [saberdock-v0.1.0](https://github.com/demon12-eng/bs-manager/releases/tag/saberdock-v0.1.0). The installer was tried on the laptop: install, start, all 22 public mods and what they need into a made-up 1.47.0 folder (36 mods, no failure), uninstall. The uninstaller leaves the `saberdock://` link handler in the registry and the settings in `%APPDATA%\saberdock`.
+
+**Released on 2027-01-01: 0.1.1**, [saberdock-v0.1.1](https://github.com/demon12-eng/bs-manager/releases/tag/saberdock-v0.1.1). New is an experimental Vivify; the app itself is unchanged. Tried the same way: 23 public mods and what they need, 37 in all, no failure.
+
+The main PC has 0.1.1 with all 27 mods since 2027-01-01: the folder `win-unpacked` with the full `assets/own-mods` in `resources/assets/own-mods`. Its copy of 1.47.0 also got BetterSongSearch and Vivify, both not started yet.
 
 **Not tested:** installing mods in a real folder, downloading a game, Linux.
 
@@ -66,8 +70,8 @@ New game version: build the mods in `cameraman`, copy the definitions file to th
 4. `gh release create saberdock-v<version> --prerelease --target <full commit hash>`. Not `v<version>`, because upstream has tags with such names.
 
 - `tools/make-public-mods.mjs` makes the set of mods for it in `assets/own-mods-public`: without those marked `notPublic`, and with `LICENSES.txt`. A new mod needs its licence file in `catalogue/licenses`, otherwise the tool stops.
-- Compilers write the folder of the build, and so the user name, into every DLL. `make-catalogue.mjs` removes it, and `make-public-mods.mjs` stops if there is still one.
-- A build for the owner with all mods: `electron-builder` without `OWN_MODS`, see below. The public version does not offer BeatLeader and AccSaber.
+- Compilers write the folder of the build, and so the user name, into every DLL. `make-catalogue.mjs` removes it, and `make-public-mods.mjs` stops if there is still one. Code for the render graph also stores paths of source files, which needs `PathMap` in the build, as in `patches/Vivify.patch`.
+- A build for the owner with all mods: copy `release/build/win-unpacked` and replace its `resources/assets/own-mods` with `assets/own-mods`, or run `electron-builder` without `OWN_MODS`, see below. The public version does not offer BeatLeader and AccSaber.
 
 ## Build and run
 

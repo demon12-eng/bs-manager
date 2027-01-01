@@ -1,7 +1,7 @@
 {
   "name": "saberdock",
   "desktopName": "saberdock",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SaberDock, a Beat Saber mod manager based on BS Manager",
   "main": "./dist/main/main.js",
   "packageManager": "pnpm@10.34.4",
