@@ -69,6 +69,20 @@ function readManifest(buffer) {
     return null;
 }
 
+/**
+ * Compilers write the full path of the debug file into a DLL, and with it the user name of whoever built it.
+ * Only the file name is kept. Same length and no code touched, so a test in the game stays valid.
+ */
+function removeBuildPath(name, data) {
+    if (!name.endsWith(".dll")) return data;
+    const text = data.toString("latin1").replace(/[A-Z]:\\[^\0]{1,400}?\.pdb\0/g, match => (
+        `${match.slice(match.lastIndexOf("\\") + 1)}`.padEnd(match.length, "\0")
+    ));
+    const cleaned = Buffer.from(text, "latin1");
+    if (cleaned.length !== data.length) throw new Error(`${name} changed its size`);
+    return cleaned;
+}
+
 function makeZip(files) {
     return new Promise((resolve, reject) => {
         const chunks = [];
@@ -140,7 +154,7 @@ const previous = fs.existsSync(cataloguePath) ? JSON.parse(fs.readFileSync(catal
 
 const built = await inParallel(definition.mods, PARALLEL_CHECKS, async entry => {
     const folder = path.join(options.builds, entry.folder);
-    const files = listFiles(folder, entry.files).map(name => ({ name, data: fs.readFileSync(path.join(folder, name)) }));
+    const files = listFiles(folder, entry.files).map(name => ({ name, data: removeBuildPath(name, fs.readFileSync(path.join(folder, name))) }));
     const manifest = files.map(({ data }) => readManifest(data)).find(Boolean);
     if (!manifest) throw new Error(`No BSIPA manifest in ${entry.folder}`);
 

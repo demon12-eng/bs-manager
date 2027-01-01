@@ -3,7 +3,7 @@
     "desktopName": "saberdock",
     "description": "Manage maps, mods and more for Beat Saber",
     "main": "./release/app/dist/main/main.js",
-    "version": "1.6.0",
+    "version": "0.1.0",
     "packageManager": "pnpm@10.34.4",
     "devEngines": {
         "packageManager": {
@@ -24,6 +24,8 @@
         "start": "tsx ./.erb/scripts/check-port-in-use.js && cross-env NODE_ENV=development electron-vite dev",
         "preview": "cross-env NODE_ENV=production electron-vite preview --skipBuild",
         "catalogue": "tsx ./tools/make-catalogue.mjs",
+        "catalogue:public": "tsx ./tools/make-public-mods.mjs",
+        "package:release": "pnpm run build && pnpm run catalogue:public && cross-env OWN_MODS=./assets/own-mods-public SKIP_SIGNING=true CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder build --win nsis --x64 --publish never --config electron-builder.config.js",
         "test": "jest --testRegex \"src[\\\\/]__tests__[\\\\/].*\\.test\\.ts$\"",
         "test:unit": "jest ./src/__tests__/unit",
         "build:win": "pnpm run build && electron-builder --config electron-builder.config.js --publish never --win --x64",

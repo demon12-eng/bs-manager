@@ -28,10 +28,11 @@
             ],
             "beatModsId": 186,
             "source": {
-                "repository": "https://github.com/kinsi55/CS_BeatSaber_Camera2",
-                "commit": "ee82cfdccf432a00692fad46d32489768942571a",
-                "changes": "Our fork, see the cameraman repository"
-            }
+                "repository": "https://github.com/demon12-eng/CS_BeatSaber_Camera2",
+                "commit": "5186954c27fc190d0fd78d8712c2dad231b38a7c",
+                "changes": "none"
+            },
+            "gameTest": "passed"
         },
         {
             "folder": "dist/source-mods/PlaylistsLib",
@@ -303,11 +304,12 @@
                 "repository": "https://github.com/BeatLeader/beatleader-mod",
                 "commit": "39bfd68579bffdebc7639370eeb466bcd9a0d660",
                 "changes": "none"
-            }
+            },
+            "notPublic": "No licence file found for this build, and only BeatLeader needs it"
         },
         {
             "folder": "dist/source-mods/Reactive",
-            "license": "no licence file found",
+            "license": "MIT",
             "category": "library",
             "authors": [
                 "Hermanest"
@@ -317,7 +319,8 @@
                 "repository": "https://github.com/BeatSaber-Latest-Modpack/reactive-mono",
                 "commit": "67e126666e4257ed2758eea54951ee42962b0831",
                 "changes": "none"
-            }
+            },
+            "notPublic": "Only BeatLeader needs it"
         },
         {
             "folder": "dist/source-mods/BeatLeader",
@@ -333,7 +336,8 @@
                 "repository": "https://github.com/BeatSaber-Latest-Modpack/beatleader-mod",
                 "commit": "39bfd68579bffdebc7639370eeb466bcd9a0d660",
                 "changes": "patches/beatleader-mod.patch"
-            }
+            },
+            "notPublic": "Not known whether the server accepts scores from our build"
         },
         {
             "folder": "dist/source-mods/AccSaber-variant-with-replay-check",
@@ -345,7 +349,8 @@
                 "repository": "https://github.com/BeatSaber-Latest-Modpack/accsaber-reloaded-plugin",
                 "commit": "ae0121100e52b34296c0029cc52660045aa85e9d",
                 "changes": "patches/accsaber-reloaded-plugin.patch"
-            }
+            },
+            "notPublic": "Not known whether the server accepts scores from our build"
         },
         {
             "folder": "dist/source-mods/SongPlayHistory-OUR-PORT",

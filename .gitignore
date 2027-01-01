@@ -35,3 +35,4 @@ assets/scripts/bs-downloader
 
 # Our own mod builds, made by tools/make-catalogue.mjs
 assets/own-mods
+assets/own-mods-public

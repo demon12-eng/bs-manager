@@ -8,8 +8,8 @@ const config = {
         "./assets/jsons/bs-versions.json",
         "./assets/jsons/patreons.json",
         "./assets/proto/song_details_cache_v1.proto",
-        // Made by tools/make-catalogue.mjs, not part of the repository
-        "./assets/own-mods"
+        // Made by tools/make-catalogue.mjs, not part of the repository. Releases use the folder of make-public-mods.mjs.
+        { from: process.env.OWN_MODS ?? "./assets/own-mods", to: "assets/own-mods" }
     ],
     productName: identity.name,
     appId: identity.appId,

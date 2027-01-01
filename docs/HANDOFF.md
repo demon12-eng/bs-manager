@@ -18,7 +18,7 @@ Base: upstream `6e20b30cb92fb0a80b6144b44bb934bf65e4556e`, 31 commits after v1.6
 
 Done:
 
-- **Own identity.** Own name, icon, app ID, settings folder and install folder, so it can sit next to an installed BS Manager. It never updates itself (`updatesEnabled`), because the original's update address would replace it. Not signed. It does not take over `.bplist` files.
+- **Own identity.** Own name, icon, app ID, settings folder and install folder, so it can sit next to an installed BS Manager. It never updates itself (`updatesEnabled`), because the original's update address would replace it. Not signed. Own version numbers, starting with 0.1.0. It does not take over `.bplist` files.
 - **Our own mods are installed from a catalogue**, together with BeatMods. Ours is used unless BeatMods has a higher version, or always if the entry is `pinned`. Every zip and file is checked with SHA-256. Only files in `Plugins`, `Libs` and `UserData` are allowed.
 - **Installing is safer.** Outdated BSIPA backups are moved to `IPA Backups (outdated)` before `IPA.exe -n` runs, removing BSIPA is refused if it would restore an old game file, and mods that failed are named.
 - **Faster:** four downloads at a time, unknown files are asked for once, and no update window at the start.
@@ -55,6 +55,17 @@ pnpm run catalogue --game 1.47.0
 - Another catalogue can be put in the folder `OwnMods` inside the install folder. It is used instead of the bundled one.
 
 New game version: build the mods in `cameraman`, copy the definitions file to the new version number, run the tool.
+
+## Make a release
+
+1. Raise `version` in `package.json` and `release/app/package.json`, and run `pnpm run catalogue` if a mod changed.
+2. `pnpm run package:release` builds the installer `release/build/SaberDock Setup <version>.exe`.
+3. Install it once, start it, uninstall it. Search the files for private details.
+4. `gh release create saberdock-v<version> --prerelease --target <full commit hash>`. Not `v<version>`, because upstream has tags with such names.
+
+- `tools/make-public-mods.mjs` makes the set of mods for it in `assets/own-mods-public`: without those marked `notPublic`, and with `LICENSES.txt`. A new mod needs its licence file in `catalogue/licenses`, otherwise the tool stops.
+- Compilers write the folder of the build, and so the user name, into every DLL. `make-catalogue.mjs` removes it, and `make-public-mods.mjs` stops if there is still one.
+- A build for the owner with all mods: `electron-builder` without `OWN_MODS`, see below. The public version does not offer BeatLeader and AccSaber.
 
 ## Build and run
 
@@ -102,7 +113,7 @@ Read before running, nothing suspicious found. `preinstall` checks for pnpm. `po
 ### Open, for the owner
 
 1. Is the name SaberDock fine?
-2. Should builds of the app and the mods be offered for download? Only the source is public. Reactive and Yoga have no licence file, so ask their author first.
+2. BeatLeader and AccSaber are not in the public version. Ask their teams whether scores from our builds are accepted. Reactive has the MIT licence, but Yoga has no licence file for the build we use.
 3. Is Linux and Oculus support needed? Keeping it costs little now.
 
 ## Pitfalls

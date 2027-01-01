@@ -3,7 +3,7 @@
 An **unofficial fork of [BS Manager](https://github.com/Zagrios/bs-manager)** for Beat Saber that can install its own checked builds of mods, next to those from BeatMods. It is made so that a game update does not leave you waiting for every single mod.
 
 - Not made, supported or endorsed by the BS Manager team. Please do not report problems with this fork to them.
-- Early version: there is no download yet. So far one person has used it, to play from a separate copy of 1.47.0.
+- **[Download the latest version](https://github.com/demon12-eng/bs-manager/releases)** for Windows. It is an early test version. So far one person has used SaberDock, to play from a separate copy of 1.47.0.
 - How it works, how to build it and what is missing: [docs/HANDOFF.md](docs/HANDOFF.md).
 - Licence: GPL-3.0, like the original. All credit for the app itself goes to [Zagrios and the contributors](https://github.com/Zagrios/bs-manager/graphs/contributors).
 
@@ -31,9 +31,10 @@ SaberDock has its own name, icon, settings and install folder, so both apps can 
 
 **Good to know**
 
+- The download includes 22 of our own mods, with their licences and sources in `resources\assets\own-mods\LICENSES.txt`. Our builds of BeatLeader and AccSaber, and two libraries for BeatLeader, are left out, mainly because it is not known whether the servers accept scores from them.
 - The files of our own mods are not in this repository, only [the list of them](catalogue/mods-1.47.0.json). If you build SaberDock yourself without them, it offers the mods from BeatMods only.
 - There are own builds for Beat Saber 1.47.0 only.
-- Not tested yet: installing mods into a real game folder, downloading a game version, the installer, and Linux.
+- Not tested yet: installing mods into a real game folder, downloading a game version, and Linux.
 - The comparison is with the original as of 30 December 2026. It may have changed since.
 
 ## The original README
